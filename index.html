@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>600 MCQs – Exam Prep</title>
+	<style>
+		@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Sora:wght@400;600;800&display=swap');
+
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box
+		}
+
+		:root {
+			--bg: #0a0a0f;
+			--card: #13131a;
+			--border: #1e1e2e;
+			--accent: #00e5ff;
+			--green: #00ff88;
+			--red: #ff4466;
+			--yellow: #ffd700;
+			--text: #e0e0f0;
+			--muted: #6b6b8a;
+		}
+
+		body {
+			font-family: 'Sora', sans-serif;
+			background: var(--bg);
+			color: var(--text);
+			min-height: 100vh
+		}
+
+		h1 {
+			font-size: 2rem;
+			font-weight: 800;
+			color: var(--accent);
+			text-align: center;
+			padding: 2rem 1rem 0.5rem
+		}
+
+		.subtitle {
+			text-align: center;
+			color: var(--muted);
+			font-size: 0.85rem;
+			margin-bottom: 2rem
+		}
+
+		/* Chapter tabs */
+		.tabs {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.5rem;
+			justify-content: center;
+			padding: 0 1rem 1.5rem
+		}
+
+		.tab {
+			padding: 0.45rem 1rem;
+			border-radius: 999px;
+			border: 1px solid var(--border);
+			background: var(--card);
+			color: var(--muted);
+			cursor: pointer;
+			font-size: 0.78rem;
+			font-family: 'Sora', sans-serif;
+			transition: all .2s
+		}
+
+		.tab.active {
+			background: var(--accent);
+			color: #000;
+			border-color: var(--accent);
+			font-weight: 600
+		}
+
+		.tab:hover:not(.active) {
+			border-color: var(--accent);
+			color: var(--accent)
+		}
+
+		/* Controls */
+		.controls {
+			display: flex;
+			gap: 0.75rem;
+			justify-content: center;
+			flex-wrap: wrap;
+			margin-bottom: 1.5rem;
+			padding: 0 1rem
+		}
+
+		.btn {
+			padding: 0.5rem 1.2rem;
+			border-radius: 8px;
+			border: none;
+			cursor: pointer;
+			font-family: 'Sora', sans-serif;
+			font-size: 0.82rem;
+			font-weight: 600;
+			transition: all .2s
+		}
+
+		.btn-primary {
+			background: var(--accent);
+			color: #000
+		}
+
+		.btn-danger {
+			background: var(--red);
+			color: #fff
+		}
+
+		.btn-success {
+			background: var(--green);
+			color: #000
+		}
+
+		.btn:hover {
+			opacity: 0.85;
+			transform: translateY(-1px)
+		}
+
+		/* Stats bar */
+		.stats {
+			display: flex;
+			gap: 1rem;
+			justify-content: center;
+			flex-wrap: wrap;
+			margin-bottom: 1.5rem;
+			padding: 0 1rem
+		}
+
+		.stat {
+			background: var(--card);
+			border: 1px solid var(--border);
+			border-radius: 10px;
+			padding: 0.5rem 1rem;
+			text-align: center
+		}
+
+		.stat-val {
+			font-size: 1.4rem;
+			font-weight: 800
+		}
+
+		.stat-lbl {
+			font-size: 0.7rem;
+			color: var(--muted)
+		}
+
+		.correct-val {
+			color: var(--green)
+		}
+
+		.wrong-val {
+			color: var(--red)
+		}
+
+		.score-val {
+			color: var(--yellow)
+		}
+
+		/* Questions */
+		.questions {
+			max-width: 860px;
+			margin: 0 auto;
+			padding: 0 1rem 4rem;
+			display: flex;
+			flex-direction: column;
+			gap: 1.2rem
+		}
+
+		.q-card {
+			background: var(--card);
+			border: 1px solid var(--border);
+			border-radius: 14px;
+			padding: 1.2rem 1.4rem;
+			transition: border-color .2s
+		}
+
+		.q-card.correct-card {
+			border-color: var(--green)
+		}
+
+		.q-card.wrong-card {
+			border-color: var(--red)
+		}
+
+		.q-num {
+			font-size: 0.7rem;
+			color: var(--muted);
+			font-family: 'JetBrains Mono', monospace;
+			margin-bottom: 0.4rem
+		}
+
+		.q-text {
+			font-size: 0.92rem;
+			line-height: 1.55;
+			margin-bottom: 0.9rem;
+			font-weight: 600
+		}
+
+		.options {
+			display: flex;
+			flex-direction: column;
+			gap: 0.45rem
+		}
+
+		.opt {
+			display: flex;
+			align-items: flex-start;
+			gap: 0.6rem;
+			padding: 0.55rem 0.8rem;
+			border-radius: 8px;
+			border: 1px solid var(--border);
+			cursor: pointer;
+			font-size: 0.83rem;
+			transition: all .2s;
+			background: transparent;
+			text-align: left;
+			color: var(--text);
+			font-family: 'Sora', sans-serif;
+			width: 100%
+		}
+
+		.opt:hover:not(.disabled) {
+			border-color: var(--accent);
+			background: rgba(0, 229, 255, 0.06)
+		}
+
+		.opt.selected {
+			border-color: var(--accent);
+			background: rgba(0, 229, 255, 0.1)
+		}
+
+		.opt.correct-opt {
+			border-color: var(--green) !important;
+			background: rgba(0, 255, 136, 0.12) !important;
+			color: var(--green)
+		}
+
+		.opt.wrong-opt {
+			border-color: var(--red) !important;
+			background: rgba(255, 68, 102, 0.12) !important;
+			color: var(--red)
+		}
+
+		.opt.disabled {
+			cursor: default
+		}
+
+		.opt-letter {
+			font-family: 'JetBrains Mono', monospace;
+			font-weight: 700;
+			font-size: 0.8rem;
+			color: var(--accent);
+			min-width: 1.2rem
+		}
+
+		.explanation {
+			margin-top: 0.7rem;
+			padding: 0.6rem 0.8rem;
+			border-radius: 8px;
+			background: rgba(255, 215, 0, 0.07);
+			border-left: 3px solid var(--yellow);
+			font-size: 0.78rem;
+			color: #ccc;
+			display: none
+		}
+
+		.explanation.show {
+			display: block
+		}
+
+		/* Progress */
+		.progress-bar {
+			width: 100%;
+			height: 4px;
+			background: var(--border);
+			border-radius: 2px;
+			margin-bottom: 1.5rem;
+			max-width: 860px;
+			margin-left: auto;
+			margin-right: auto;
+			padding: 0 1rem
+		}
+
+		.progress-fill {
+			height: 4px;
+			background: var(--accent);
+			border-radius: 2px;
+			transition: width .3s
+		}
+
+		/* Search */
+		.search-wrap {
+			display: flex;
+			justify-content: center;
+			padding: 0 1rem 1rem
+		}
+
+		input[type=text] {
+			background: var(--card);
+			border: 1px solid var(--border);
+			border-radius: 8px;
+			padding: 0.5rem 1rem;
+			color: var(--text);
+			font-family: 'Sora', sans-serif;
+			font-size: 0.82rem;
+			width: 100%;
+			max-width: 400px
+		}
+
+		input[type=text]:focus {
+			outline: none;
+			border-color: var(--accent)
+		}
+
+		.empty {
+			text-align: center;
+			color: var(--muted);
+			padding: 3rem;
+			font-size: 0.9rem
+		}
+	</style>
+</head>
+
+<body>
+
+	<h1>⚡ 600 MCQs – Exam Prep</h1>
+	<p class="subtitle">6 Chapters · 100 Questions Each · Medium Level · All Answers Explained</p>
+
+	<div class="tabs" id="tabs"></div>
+
+	<div class="stats">
+		<div class="stat">
+			<div class="stat-val score-val" id="s-total">0</div>
+			<div class="stat-lbl">Attempted</div>
+		</div>
+		<div class="stat">
+			<div class="stat-val correct-val" id="s-correct">0</div>
+			<div class="stat-lbl">Correct</div>
+		</div>
+		<div class="stat">
+			<div class="stat-val wrong-val" id="s-wrong">0</div>
+			<div class="stat-lbl">Wrong</div>
+		</div>
+		<div class="stat">
+			<div class="stat-val score-val" id="s-pct">0%</div>
+			<div class="stat-lbl">Score</div>
+		</div>
+	</div>
+
+	<div class="controls">
+		<button class="btn btn-primary" onclick="shuffleQ()">🔀 Shuffle</button>
+		<button class="btn btn-success" onclick="showAll()">👁 Reveal All</button>
+		<button class="btn btn-danger" onclick="resetAll()">🔄 Reset</button>
+	</div>
+
+	<div class="search-wrap">
+		<input type="text" id="search" placeholder="🔍 Search questions..." oninput="filterQ()">
+	</div>
+
+	<div class="progress-bar">
+		<div class="progress-fill" id="prog" style="width:0%"></div>
+	</div>
+
+	<div class="questions" id="qbox"></div>
+
+	<script>
+		const RAW = {
+			"OS": [
+				["What is the main purpose of an Operating System?", "Interface between user and hardware", "Compile source code", "Manage internet connections", "Run antivirus", "A", "The OS acts as an intermediary between the user and computer hardware, managing resources."],
+				["Which scheduling algorithm gives minimum average waiting time for a given set of processes?", "FCFS", "Round Robin", "SJF", "Priority", "C", "Shortest Job First (SJF) gives the minimum average waiting time among all non-preemptive algorithms."],
+				["Deadlock requires which four conditions simultaneously?", "Mutual Exclusion, Hold & Wait, No Preemption, Circular Wait", "Mutual Exclusion, Preemption, No Hold, Linear Wait", "Shared resources, Preemption, No wait, No Circular", "None of the above", "A", "Coffman's four conditions for deadlock: Mutual Exclusion, Hold & Wait, No Preemption, Circular Wait."],
+				["Which page replacement algorithm suffers from Belady's anomaly?", "Optimal", "LRU", "FIFO", "LFU", "C", "FIFO can suffer Belady's anomaly: increasing frames can increase page faults."],
+				["A process in 'waiting' state is waiting for:", "CPU", "I/O or event", "Memory", "None", "B", "A waiting/blocked process is waiting for an I/O event to complete."],
+				["Which semaphore operation decrements the count?", "Signal (V)", "Wait (P)", "Post", "Release", "B", "Wait (P) decrements semaphore; if <0, process blocks."],
+				["Thrashing occurs when:", "CPU utilization is 100%", "Processes spend more time paging than executing", "Memory is full", "Too many processes are ready", "B", "Thrashing: excessive paging causes CPU utilization to drop drastically."],
+				["Round Robin scheduling is best suited for:", "Batch systems", "Real-time systems", "Time-sharing systems", "Single-user systems", "C", "Round Robin with a time quantum is ideal for time-sharing/interactive systems."],
+				["The kernel runs in which mode?", "User mode", "Privileged/Kernel mode", "Protected mode", "Guest mode", "B", "The kernel executes in privileged mode with full hardware access."],
+				["Which system call is used to create a new process in Unix?", "exec()", "fork()", "spawn()", "create()", "B", "fork() creates a child process that is a copy of the parent."],
+				["In the dining philosophers problem, what problem does it illustrate?", "Deadlock and starvation", "Memory management", "CPU scheduling", "File handling", "A", "The dining philosophers problem illustrates deadlock and starvation in concurrent systems."],
+				["Preemptive version of SJF is called:", "Round Robin", "FCFS", "SRTF (Shortest Remaining Time First)", "Priority Scheduling", "C", "Preemptive SJF = SRTF (Shortest Remaining Time First)."],
+				["A page table stores mapping between:", "Logical and physical addresses", "Process ID and priority", "File names and inodes", "CPU registers", "A", "Page table maps logical (virtual) addresses to physical addresses."],
+				["Which of these is NOT a valid process state?", "Running", "Ready", "Sleeping", "Compiling", "D", "Valid states: New, Ready, Running, Waiting, Terminated. Compiling is not a process state."],
+				["Internal fragmentation occurs in:", "Segmentation", "Paging", "Both", "Neither", "B", "Paging can waste space within a page frame (internal fragmentation)."],
+				["External fragmentation occurs in:", "Paging", "Segmentation", "Both", "Neither", "B", "Segmentation can leave unusable gaps between segments (external fragmentation)."],
+				["The PCB (Process Control Block) contains:", "Program code only", "All process information (registers, PID, state, etc.)", "Only CPU registers", "Only memory info", "B", "PCB stores all info about a process needed by the OS."],
+				["Monitors differ from semaphores because:", "Monitors allow only one process at a time by default", "Semaphores are faster", "Monitors work only in user space", "No difference", "A", "Monitors provide mutual exclusion automatically; semaphores require explicit wait/signal."],
+				["Which algorithm is used by the OS to prevent deadlock?", "Banker's Algorithm", "Round Robin", "LRU", "Peterson's Algorithm", "A", "Banker's Algorithm is a deadlock avoidance algorithm that ensures safe states."],
+				["Context switching overhead is associated with:", "Saving and restoring process state", "Compiling programs", "Page replacement", "Disk scheduling", "A", "Context switch: OS saves state of current process and loads state of next process."],
+				["In RAID 1, data is:", "Striped across disks", "Mirrored on two disks", "Parity is stored", "Compressed", "B", "RAID 1 = mirroring; identical data on two disks for redundancy."],
+				["Which memory allocation strategy avoids external fragmentation best?", "First Fit", "Best Fit", "Worst Fit", "Paging", "D", "Paging eliminates external fragmentation by using fixed-size pages."],
+				["Inode in Unix file system stores:", "File name", "File metadata (permissions, size, pointers)", "Directory structure", "User password", "B", "Inode stores file metadata but NOT the file name."],
+				["The 'ls -l' command in Linux shows:", "Only file names", "Long listing with permissions, size, date", "Hidden files", "Disk usage", "B", "ls -l shows detailed listing: permissions, owner, size, date, name."],
+				["CPU burst time is:", "Time a process waits in ready queue", "Time a process uses CPU before doing I/O", "Total execution time", "Time in waiting state", "B", "CPU burst: duration of CPU use before the next I/O request."],
+				["Which disk scheduling minimizes seek time on average?", "FCFS", "SSTF", "SCAN", "C-SCAN", "B", "SSTF (Shortest Seek Time First) picks closest request, minimizing seek time."],
+				["Virtual memory allows:", "Programs larger than physical RAM to run", "Faster CPU execution", "Multiple CPUs", "Faster disk access", "A", "Virtual memory uses disk as extension of RAM, allowing programs larger than RAM."],
+				["A reentrant code is:", "Code that modifies global variables", "Code that can be safely executed by multiple processes simultaneously", "Single-threaded code", "Non-recursive code", "B", "Reentrant code uses no shared state, safe for concurrent execution."],
+				["Spooling is used for:", "CPU scheduling", "Managing slow I/O devices like printers", "Memory management", "Deadlock prevention", "B", "Spooling: data is held in a buffer (spool) for slow devices like printers."],
+				["The 'chmod 755' command gives:", "Owner: rwx, Group: r-x, Others: r-x", "All users full access", "Read-only for all", "No permissions", "A", "755: Owner=7(rwx), Group=5(r-x), Others=5(r-x)."],
+				["Which IPC mechanism is fastest?", "Pipes", "Message Queues", "Shared Memory", "Sockets", "C", "Shared memory is the fastest IPC because no kernel involvement after setup."],
+				["Starvation in scheduling means:", "A process waits indefinitely for CPU", "Memory is insufficient", "Deadlock occurred", "CPU is idle", "A", "Starvation: a process is perpetually denied CPU due to lower priority."],
+				["What is a zombie process?", "A running malware", "A process that has finished but parent hasn't read its exit status", "An infinite loop process", "A sleeping process", "B", "Zombie: process finished execution, entry in process table until parent calls wait()."],
+				["Demand paging loads pages:", "All at start", "Only when needed", "Randomly", "Sequentially", "B", "Demand paging: pages loaded into memory only when referenced (on-demand)."],
+				["Which of the following is a real-time OS?", "Windows 10", "Ubuntu", "VxWorks", "macOS", "C", "VxWorks is a real-time OS used in embedded systems."],
+				["The 'ps' command in Linux:", "Shows processes", "Shows disk partitions", "Shows memory", "Shows network", "A", "ps (process status) lists currently running processes."],
+				["Aging technique in scheduling is used to:", "Increase performance", "Prevent starvation by gradually increasing priority", "Decrease memory usage", "Reduce context switches", "B", "Aging increases process priority over time to prevent starvation."],
+				["In segmentation, a logical address consists of:", "Page number + offset", "Segment number + offset", "Block number + offset", "Frame number + offset", "B", "Segmented address = <segment number, offset>."],
+				["Copy-on-Write (COW) in fork():", "Copies all pages immediately", "Shares pages until one process writes", "Prevents page sharing", "Deletes parent pages", "B", "COW: parent and child share pages until either writes, then a copy is made."],
+				["Which of the following prevents deadlock by breaking 'Hold and Wait'?", "Request all resources at once", "Use semaphores", "Use monitors", "Increase RAM", "A", "Requiring processes to request all resources at once breaks the Hold & Wait condition."],
+				["SCAN disk scheduling is also called:", "Elevator algorithm", "Round Robin disk", "SSTF", "FCFS disk", "A", "SCAN moves like an elevator: services requests in one direction then reverses."],
+				["The working set model relates to:", "CPU scheduling", "Page replacement and thrashing prevention", "Disk scheduling", "File allocation", "B", "Working set: set of pages a process is currently using; helps prevent thrashing."],
+				["Which signal in Linux terminates a process immediately?", "SIGKILL", "SIGTERM", "SIGSTOP", "SIGHUP", "A", "SIGKILL (signal 9) forcibly terminates a process; cannot be caught or ignored."],
+				["Time quantum in Round Robin is typically:", "10-100ms", "1 second", "1 minute", "Unlimited", "A", "Round Robin time quantum is typically in the range of 10-100 milliseconds."],
+				["A thread shares with other threads of the same process:", "Stack", "Registers", "Code, data, and files", "Program counter", "C", "Threads share code, data, heap, and file descriptors; stack and registers are private."],
+				["Which file allocation method suffers most from external fragmentation?", "Contiguous", "Linked", "Indexed", "FAT", "A", "Contiguous allocation suffers external fragmentation as files grow."],
+				["The 'kill -9 PID' command:", "Pauses the process", "Sends SIGKILL to forcefully terminate process", "Sends SIGTERM", "Restarts the process", "B", "kill -9 sends SIGKILL; process cannot catch or ignore it."],
+				["Mutual exclusion ensures:", "Only one process accesses critical section at a time", "Processes share resources freely", "All processes run simultaneously", "Processes are prioritized", "A", "Mutual exclusion: only one process in critical section at a time."],
+				["Which of the following is a non-preemptive scheduling algorithm?", "Round Robin", "SRTF", "FCFS", "Multilevel Queue", "C", "FCFS is non-preemptive: once a process starts, it runs to completion."],
+				["The 'top' command in Linux shows:", "Static process list", "Real-time process and resource usage", "Network traffic", "Disk I/O only", "B", "top displays real-time dynamic view of running processes and system resources."],
+				["Memory-mapped files allow:", "File access via memory operations", "Faster network access", "Direct disk writes without cache", "CPU scheduling", "A", "Memory-mapped files map file contents to memory address space for fast access."],
+				["Peterson's solution solves:", "Deadlock", "Mutual exclusion for two processes", "Memory leaks", "Thrashing", "B", "Peterson's algorithm provides mutual exclusion for two processes using shared variables."],
+				["Which RAID level provides both striping and mirroring?", "RAID 0", "RAID 1", "RAID 5", "RAID 10", "D", "RAID 10 (1+0) combines mirroring (RAID 1) and striping (RAID 0)."],
+				["A critical section is:", "A section of code that accesses shared resources", "The most important function", "The OS kernel", "The boot sector", "A", "Critical section: code that accesses shared resources and must not be executed concurrently."],
+				["Which memory management technique eliminates external fragmentation?", "Segmentation", "Paging", "Contiguous allocation", "Partitioning", "B", "Paging divides memory into fixed-size frames, eliminating external fragmentation."],
+				["The 'grep' command is used to:", "Find files", "Search text patterns in files", "List processes", "Compress files", "B", "grep searches for patterns in text files using regular expressions."],
+				["Convoy effect occurs in:", "FCFS scheduling", "Round Robin", "SJF", "Priority scheduling", "A", "Convoy effect: short processes wait behind one long process in FCFS."],
+				["Which system call changes file permissions in Unix?", "chown", "chmod", "chgrp", "stat", "B", "chmod changes file mode/permissions."],
+				["What is a daemon process?", "A foreground process", "A background process that provides services", "A zombie process", "A user process", "B", "Daemons are background processes that run as services (e.g., httpd, sshd)."],
+				["In LRU page replacement, which page is replaced?", "Least recently used", "Least frequently used", "First loaded", "Most recently used", "A", "LRU replaces the page that was least recently accessed."],
+				["Which of the following is a user-level thread library?", "POSIX Threads (pthreads)", "Windows Kernel Threads", "Linux Kernel Threads", "Java Virtual Machine Threads", "A", "pthreads is a POSIX standard for user-level thread management."],
+				["The boot process starts with:", "OS loading", "BIOS/UEFI firmware", "Kernel initialization", "Shell loading", "B", "Boot starts with BIOS/UEFI which performs POST and loads the bootloader."],
+				["Memory protection is achieved using:", "Base and limit registers", "File permissions", "Semaphores", "Page size", "A", "Base and limit registers define the valid memory range for a process."],
+				["Which file system is default in most Linux distributions?", "NTFS", "FAT32", "ext4", "HFS+", "C", "ext4 is the default file system for most modern Linux distributions."],
+				["Belady's anomaly means:", "More frames = fewer page faults", "More frames = more page faults", "Frames don't matter", "LRU causes more faults", "B", "Belady's anomaly: in FIFO, adding frames can paradoxically increase page faults."],
+				["The 'nice' command in Linux:", "Renames a file", "Sets process priority", "Lists network interfaces", "Shows disk usage", "B", "nice sets the scheduling priority (niceness) of a process."],
+				["A pipe in Unix is:", "A physical connector", "An IPC mechanism for parent-child communication", "A network protocol", "A file type", "B", "Pipes are IPC mechanisms, creating a data channel between related processes."],
+				["Which scheduling favors I/O-bound processes?", "FCFS", "Round Robin", "Multilevel Feedback Queue", "SJF", "C", "Multilevel Feedback Queue adapts and promotes I/O-bound processes to higher queues."],
+				["The 'df' command shows:", "Directory files", "Disk free space", "Default font", "Data format", "B", "df (disk free) reports file system disk space usage."],
+				["Kernel threads are:", "Managed by OS directly", "Managed by user library", "Faster than user threads", "Not preemptible", "A", "Kernel threads are managed directly by the OS kernel and can be scheduled independently."],
+				["File descriptor 0 in Unix refers to:", "Standard output", "Standard input", "Standard error", "Null device", "B", "File descriptor 0 = stdin (standard input)."],
+				["Which memory allocation fits the smallest sufficient hole?", "First Fit", "Best Fit", "Worst Fit", "Next Fit", "B", "Best Fit selects the smallest hole that is large enough for the request."],
+				["Fork bomb is an example of:", "Deadlock", "DoS attack via process creation", "Memory leak", "CPU starvation", "B", "Fork bomb: process continuously forks, exhausting system resources (DoS)."],
+				["What does 'exec()' do in Unix?", "Creates a new process", "Replaces current process image with a new one", "Terminates a process", "Lists processes", "B", "exec() replaces the current process's memory image with a new program."],
+				["Swapping involves:", "Moving processes between RAM and disk", "Page replacement", "CPU scheduling", "File deletion", "A", "Swapping: entire process is moved out of RAM to disk to free memory."],
+				["The 'uptime' command shows:", "User login time", "System running time and load average", "Disk uptime", "Network uptime", "B", "uptime shows how long the system has been running and load averages."],
+				["Which algorithm provides optimal page replacement?", "FIFO", "LRU", "OPT (Belady's)", "LFU", "C", "OPT/Belady's algorithm replaces the page not used for the longest future time — optimal but theoretical."],
+				["What is the purpose of TLB (Translation Lookaside Buffer)?", "Cache page table entries for fast address translation", "Store process IDs", "Cache disk blocks", "Store semaphore values", "A", "TLB is a fast cache for page table entries, reducing memory access time for translation."],
+				["Starvation can be prevented by:", "Aging", "Increasing time quantum", "Using FCFS", "Removing semaphores", "A", "Aging gradually increases the priority of waiting processes to prevent starvation."],
+				["The 'cron' daemon is used for:", "Scheduling tasks at specific times", "Managing users", "File compression", "Network monitoring", "A", "cron is a time-based job scheduler in Unix-like systems."],
+				["User space and kernel space are separated to:", "Improve performance", "Protect OS from user programs", "Increase memory", "Enable multithreading", "B", "Separation prevents user programs from directly accessing or corrupting OS memory."],
+				["Which of the following is NOT a type of system call?", "Process control", "File management", "Network scheduling", "Device management", "C", "Standard system call categories: process control, file management, device management, information, communication."],
+				["The 'wait()' system call is used by:", "Child to wait for parent", "Parent to wait for child to terminate", "OS to wait for interrupt", "User to wait for network", "B", "Parent calls wait() to wait for child process termination and reap its exit status."],
+				["Interrupt handling is done by:", "User application", "Interrupt Service Routine (ISR) in kernel", "Browser", "Shell", "B", "ISR (Interrupt Service Routine) is the kernel code that handles hardware interrupts."],
+				["Which of the following is a multiprocessor scheduling issue?", "Load balancing", "Page replacement", "File allocation", "Semaphore design", "A", "Load balancing ensures CPUs in a multiprocessor system are equally utilized."],
+				["In Unix, 'stdout' has file descriptor:", "0", "1", "2", "3", "B", "File descriptor 1 = stdout (standard output)."],
+				["The 'du' command measures:", "Disk usage of files and directories", "Data units", "Display units", "Disk update", "A", "du (disk usage) reports the amount of space used by files and directories."],
+				["Real-time scheduling algorithms include:", "Rate Monotonic Scheduling", "Round Robin", "FCFS", "SJF", "A", "Rate Monotonic Scheduling is a fixed-priority real-time scheduling algorithm."],
+				["A race condition occurs when:", "Two processes race each other", "Outcome depends on the order of concurrent operations", "CPU runs too fast", "Memory is insufficient", "B", "Race condition: outcome depends unpredictably on the timing of concurrent operations."],
+				["Which of the following can be used for inter-process communication?", "Semaphores, Shared Memory, Pipes, Sockets", "Only semaphores", "Only pipes", "Only shared memory", "A", "IPC mechanisms include semaphores, shared memory, pipes, message queues, and sockets."],
+				["The purpose of the 'swap partition' in Linux is:", "Store temporary files", "Extend virtual memory when RAM is full", "Store OS kernel", "Hold user data", "B", "Swap partition provides additional virtual memory when physical RAM is insufficient."],
+				["Which of the following is TRUE about threads?", "Each thread has its own heap", "Threads share heap but have separate stacks", "Threads don't share any memory", "Threads can't communicate", "B", "Threads within a process share code, data, heap; each thread has its own stack and registers."],
+				["Compaction is used to:", "Combine free memory holes into one large block", "Compress files", "Merge processes", "Schedule CPU", "A", "Compaction shuffles memory contents to combine all free space into one large block."],
+				["The Unix philosophy is:", "Do everything in one program", "Do one thing well and combine simple tools", "Use GUI for everything", "Avoid command line", "B", "Unix philosophy: write programs that do one thing well, and work together."],
+				["Which of the following is an example of a system program?", "Compiler", "Word Processor", "Game", "OS Kernel", "A", "System programs (like compilers, linkers, loaders) support program development and execution."],
+				["Multiprogramming means:", "Multiple CPUs", "Multiple users", "Multiple programs in memory simultaneously", "Multiple monitors", "C", "Multiprogramming: multiple programs loaded in memory; CPU switches when one does I/O."],
+				["The 'cat' command in Linux:", "Copies files", "Displays file content", "Compresses files", "Deletes files", "B", "cat concatenates and displays file contents."],
+				["Thrashing can be reduced by:", "Increasing page size only", "Working Set Model or Page Fault Frequency", "Reducing CPU speed", "Increasing number of processes", "B", "Thrashing reduction: use working set model or control page fault frequency."],
+				["What happens during a context switch?", "CPU executes a different program without saving state", "OS saves current process state and loads another", "Memory is cleared", "Files are closed", "B", "Context switch: OS saves PCB of current process, loads PCB of next process."],
+			],
+
+			"DBMS": [
+				["What does DBMS stand for?", "Data Base Management System", "Data Backup Management System", "Digital Base Management Server", "Database Monitoring System", "A", "DBMS: Database Management System — software for storing, retrieving, and managing data."],
+				["Which normal form eliminates partial dependencies?", "1NF", "2NF", "3NF", "BCNF", "B", "2NF removes partial dependencies (non-key attributes depending on part of composite key)."],
+				["A primary key must be:", "Null and unique", "Not null and unique", "Null and duplicate", "Not null and duplicate", "B", "Primary key: uniquely identifies each row, must be NOT NULL and UNIQUE."],
+				["Which SQL clause is used to filter groups?", "WHERE", "HAVING", "GROUP BY", "ORDER BY", "B", "HAVING filters groups after GROUP BY; WHERE filters rows before grouping."],
+				["What is a foreign key?", "A key that is always indexed", "An attribute referencing the primary key of another table", "A composite key", "A unique key", "B", "Foreign key enforces referential integrity by referencing a primary key in another table."],
+				["Which of the following is a DML statement?", "CREATE", "ALTER", "INSERT", "DROP", "C", "DML (Data Manipulation Language): INSERT, UPDATE, DELETE, SELECT."],
+				["Atomicity in ACID means:", "Transaction is divisible", "All operations in a transaction succeed or all fail", "Data is always consistent", "Transactions are isolated", "B", "Atomicity: transaction is all-or-nothing; either all operations commit or all rollback."],
+				["Which join returns all records from both tables?", "INNER JOIN", "LEFT JOIN", "RIGHT JOIN", "FULL OUTER JOIN", "D", "FULL OUTER JOIN returns all rows from both tables, with NULLs for non-matching rows."],
+				["What is a view in SQL?", "A physical table", "A virtual table based on a query", "An index", "A stored procedure", "B", "A view is a virtual table defined by a SELECT query; it doesn't store data physically."],
+				["Which SQL command removes all rows from a table quickly?", "DELETE", "DROP", "TRUNCATE", "REMOVE", "C", "TRUNCATE removes all rows quickly without logging individual row deletions; DDL, not DML."],
+				["In an ER diagram, a diamond represents:", "Entity", "Attribute", "Relationship", "Primary Key", "C", "ER diagram: rectangle=entity, diamond=relationship, ellipse=attribute, line=link."],
+				["Which isolation level prevents dirty reads but allows non-repeatable reads?", "Read Uncommitted", "Read Committed", "Repeatable Read", "Serializable", "B", "Read Committed prevents dirty reads but allows non-repeatable reads."],
+				["Third Normal Form (3NF) eliminates:", "Partial dependencies", "Transitive dependencies", "Multivalued dependencies", "Join dependencies", "B", "3NF removes transitive dependencies (non-key attribute depending on another non-key attribute)."],
+				["What is a transaction?", "A single SQL query", "A logical unit of work that must be fully completed or fully rolled back", "A database schema", "An index structure", "B", "Transaction: a sequence of operations treated as a single logical unit (ACID properties)."],
+				["Which index type is best for range queries?", "Hash Index", "B-Tree Index", "Bitmap Index", "Full-text Index", "B", "B-Tree indexes support range queries efficiently (>, <, BETWEEN)."],
+				["The SELECT DISTINCT statement:", "Selects all rows", "Returns only unique rows", "Selects top rows", "Returns random rows", "B", "SELECT DISTINCT eliminates duplicate rows from the result set."],
+				["Which of the following is a DDL command?", "INSERT", "UPDATE", "CREATE", "SELECT", "C", "DDL (Data Definition Language): CREATE, ALTER, DROP, TRUNCATE."],
+				["What does referential integrity ensure?", "Data is encrypted", "A foreign key value must match an existing primary key value", "All rows are unique", "Tables are indexed", "B", "Referential integrity ensures foreign key values correspond to existing primary key values."],
+				["Which of the following is NOT an aggregate function?", "COUNT", "SUM", "UPPER", "AVG", "C", "UPPER() is a string function. Aggregate functions: COUNT, SUM, AVG, MIN, MAX."],
+				["In SQL, NULL represents:", "Zero", "Empty string", "Unknown or missing value", "False", "C", "NULL represents an unknown or missing value, not zero or empty string."],
+				["BCNF is stricter than:", "1NF", "2NF", "3NF", "4NF", "C", "BCNF (Boyce-Codd Normal Form) is a stricter version of 3NF."],
+				["Which of the following is used to undo a transaction?", "COMMIT", "ROLLBACK", "SAVEPOINT", "BEGIN", "B", "ROLLBACK undoes all changes made in the current transaction."],
+				["What is schema?", "Data stored in table", "The structure/definition of a database", "A type of query", "An index", "B", "Schema: the logical structure/design of a database (tables, columns, constraints, relationships)."],
+				["Which SQL keyword is used to sort results?", "GROUP BY", "HAVING", "ORDER BY", "SORT BY", "C", "ORDER BY sorts the result set in ascending (ASC) or descending (DESC) order."],
+				["A candidate key is:", "Any attribute", "A minimal superkey that can uniquely identify a row", "Always the first column", "Only the primary key", "B", "Candidate key: minimal set of attributes that uniquely identifies each row; primary key is chosen from candidates."],
+				["Which of the following handles concurrent transactions?", "Query optimizer", "Concurrency Control Manager", "Schema", "Buffer Manager", "B", "Concurrency Control Manager handles simultaneous transactions to maintain consistency."],
+				["The 'WHERE' clause in SQL:", "Filters groups", "Filters individual rows before grouping", "Sorts results", "Joins tables", "B", "WHERE filters rows before any grouping operation."],
+				["Which normal form deals with multivalued dependencies?", "1NF", "2NF", "3NF", "4NF", "D", "4NF eliminates non-trivial multivalued dependencies."],
+				["What is a stored procedure?", "A view", "A precompiled SQL code block stored in the database", "A type of index", "A trigger", "B", "Stored procedure: precompiled SQL code block stored in the database, can be called with parameters."],
+				["Which operation combines tuples from two relations?", "SELECT", "PROJECT", "JOIN", "DIFFERENCE", "C", "JOIN in relational algebra combines tuples from two relations based on a condition."],
+				["A surrogate key is:", "A natural key", "An artificial primary key with no business meaning", "A foreign key", "A composite key", "B", "Surrogate key: system-generated artificial key (e.g., auto-increment ID) with no business meaning."],
+				["Which of the following prevents phantom reads?", "Read Uncommitted", "Read Committed", "Repeatable Read", "Serializable", "D", "Serializable isolation level prevents phantom reads (new rows appearing in re-reads)."],
+				["The SQL 'LIKE' operator is used for:", "Exact match", "Pattern matching with % and _", "Numerical comparison", "NULL check", "B", "LIKE performs pattern matching; % matches any string, _ matches single character."],
+				["What is a deadlock in DBMS?", "Infinite loop in query", "Two transactions waiting for each other's locks indefinitely", "Network failure", "Index corruption", "B", "Deadlock: two or more transactions waiting for locks held by each other, forming a cycle."],
+				["Checkpoint in DBMS is used for:", "Creating indexes", "Recovery — reducing redo work after crash", "Sorting data", "Compressing tables", "B", "Checkpoint saves current database state to disk, reducing recovery time after failure."],
+				["Which of the following is a NoSQL database?", "MySQL", "PostgreSQL", "MongoDB", "Oracle", "C", "MongoDB is a NoSQL document-oriented database."],
+				["The 'EXPLAIN' statement in SQL is used to:", "Describe table structure", "Show query execution plan", "List databases", "Grant permissions", "B", "EXPLAIN shows how the database will execute a query (useful for optimization)."],
+				["What is denormalization?", "Process of normalizing tables", "Intentionally introducing redundancy to improve read performance", "Removing duplicate rows", "Creating indexes", "B", "Denormalization adds redundancy to improve query performance at the cost of storage."],
+				["Which of the following is true about a superkey?", "Minimal set of attributes for uniqueness", "Any set of attributes that uniquely identifies a row", "Always a single attribute", "Cannot contain the primary key", "B", "Superkey: any set of attributes that uniquely identifies rows (may have extra attributes)."],
+				["What does the 'GRANT' statement do in SQL?", "Removes user", "Gives privileges to a user", "Creates a table", "Drops an index", "B", "GRANT gives specific database privileges to users or roles."],
+				["B-Tree index height affects:", "Storage space only", "Number of disk accesses for a search", "Query parsing time", "Network latency", "B", "B-Tree height determines the number of disk accesses needed to find a record."],
+				["The 'GROUP BY' clause:", "Filters rows", "Groups rows with same values for aggregate functions", "Sorts results", "Joins tables", "B", "GROUP BY groups rows sharing a value so aggregate functions can be applied per group."],
+				["Which SQL function returns the number of rows?", "SUM()", "COUNT()", "MAX()", "AVG()", "B", "COUNT() returns the number of rows matching a condition."],
+				["A trigger in DBMS is:", "A manual backup process", "Automatic action executed in response to an event (INSERT/UPDATE/DELETE)", "A type of index", "A query plan", "B", "Trigger: stored procedure that fires automatically when a DML event occurs on a table."],
+				["What is query optimization?", "Writing shorter queries", "Selecting the most efficient execution plan for a query", "Removing queries", "Caching results only", "B", "Query optimizer evaluates multiple execution plans and selects the most efficient one."],
+				["Which of the following is the correct order of SQL clauses?", "WHERE, FROM, SELECT", "SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY", "FROM, SELECT, WHERE", "GROUP BY, SELECT, FROM", "B", "Correct SQL clause order: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY."],
+				["Which isolation level has lowest overhead?", "Serializable", "Repeatable Read", "Read Committed", "Read Uncommitted", "D", "Read Uncommitted has lowest overhead but allows dirty reads."],
+				["What is data warehousing?", "Online transaction processing", "Subject-oriented, integrated, time-variant data repository for decision support", "Real-time database", "NoSQL database", "B", "Data warehouse: large repository of integrated historical data used for analytics and reporting."],
+				["The 'ON DELETE CASCADE' constraint means:", "Parent delete is blocked", "Deleting parent row also deletes related child rows", "Child rows become NULL", "Error is raised", "B", "ON DELETE CASCADE automatically deletes child rows when the parent row is deleted."],
+				["Which of the following is an example of a DCL command?", "CREATE", "SELECT", "GRANT", "INSERT", "C", "DCL (Data Control Language): GRANT and REVOKE manage database permissions."],
+				["What is OLAP?", "Online Transaction Processing", "Online Analytical Processing for complex queries on large data", "A NoSQL system", "A backup system", "B", "OLAP (Online Analytical Processing): supports complex analytical queries on large datasets for decision-making."],
+				["In an ER diagram, double ellipse represents:", "Simple attribute", "Multi-valued attribute", "Derived attribute", "Key attribute", "B", "Double ellipse in ER diagram represents a multi-valued attribute."],
+				["Which operation removes duplicate tuples in relational algebra?", "SELECT", "PROJECT", "UNION", "JOIN", "C", "UNION in relational algebra removes duplicates from the combined result."],
+				["What is data integrity?", "Data backup", "Accuracy and consistency of data throughout its lifecycle", "Data encryption", "Data compression", "B", "Data integrity ensures data remains accurate, consistent, and trustworthy."],
+				["Which of the following is used to speed up retrieval?", "Normalization", "Indexing", "Triggers", "Views", "B", "Indexes speed up data retrieval by creating efficient lookup structures."],
+				["The 'BETWEEN' operator in SQL:", "Excludes boundary values", "Includes both boundary values", "Works only on dates", "Requires subquery", "B", "BETWEEN is inclusive: 'BETWEEN 10 AND 20' includes 10 and 20."],
+				["What is a composite key?", "A key with encrypted value", "A primary key made of multiple attributes", "A foreign key", "A derived attribute", "B", "Composite key: primary key composed of two or more attributes."],
+				["Which of the following SQL statements retrieves data?", "SELECT", "INSERT", "UPDATE", "DELETE", "A", "SELECT is the DML statement for querying/retrieving data."],
+				["Log-based recovery in DBMS uses:", "Index files", "A log of all database modifications for recovery", "Backup tapes only", "Triggers", "B", "Log-based recovery: every change is logged so the database can be restored after failure."],
+				["Which SQL constraint ensures no duplicate values in a column?", "NOT NULL", "DEFAULT", "UNIQUE", "CHECK", "C", "UNIQUE constraint ensures all values in a column are distinct."],
+				["What is the purpose of the 'CHECK' constraint?", "Ensures NOT NULL", "Validates that values meet a condition", "Links tables", "Creates an index", "B", "CHECK constraint enforces a condition on column values."],
+				["Functional dependency A → B means:", "B determines A", "For each value of A, there is exactly one value of B", "A and B are equal", "A and B are independent", "B", "A → B: knowing A uniquely determines B."],
+				["Which of the following best describes a relational database?", "Data stored in JSON files", "Data organized in tables with rows and columns", "Data stored as graphs", "Data stored as key-value pairs", "B", "Relational database: data organized in tables (relations) with rows (tuples) and columns (attributes)."],
+				["What is the role of a query processor?", "Store data", "Translate and optimize SQL queries for execution", "Manage users", "Handle backups", "B", "Query processor: parses, validates, optimizes, and executes SQL queries."],
+				["The 'DISTINCT' keyword in SQL:", "Sorts results", "Returns unique values only", "Counts rows", "Filters NULL", "B", "DISTINCT eliminates duplicate values from the result."],
+				["What does 'COMMIT' do in SQL?", "Undoes changes", "Permanently saves transaction changes to the database", "Starts a transaction", "Locks a table", "B", "COMMIT permanently saves all changes made during the current transaction."],
+				["Which of the following is a property of relations in relational model?", "Rows are ordered", "Column values can be composite", "All values in a column are of the same domain", "Duplicate rows are allowed", "C", "In the relational model, all values in a column must be from the same domain (atomic)."],
+				["Codd's Rule #1 states:", "No NULL values", "All information must be represented as values in tables", "Indexes are mandatory", "Joins are required", "B", "Codd's Rule #1 (Information Rule): all data is represented as values in tables."],
+				["Which of the following is the purpose of normalization?", "Increase redundancy", "Reduce redundancy and improve data integrity", "Improve query performance only", "Increase storage", "B", "Normalization: systematic decomposition to reduce redundancy and prevent anomalies."],
+				["The 'EXISTS' operator in SQL:", "Returns the count", "Checks if a subquery returns any rows", "Compares two values", "Finds maximum", "B", "EXISTS returns TRUE if the subquery returns at least one row."],
+				["Which SQL clause limits the number of rows returned?", "WHERE", "ORDER BY", "LIMIT", "HAVING", "C", "LIMIT (or TOP in SQL Server) restricts the number of rows in the result."],
+				["What is an entity in ER modeling?", "A relationship", "A real-world object or concept represented in the database", "A SQL query", "An index", "B", "Entity: a real-world object (e.g., Student, Product) with attributes, represented as a table."],
+				["Which type of database is optimized for graph traversal?", "Relational", "Document", "Key-Value", "Graph database", "D", "Graph databases (e.g., Neo4j) are optimized for storing and traversing interconnected data."],
+				["What is the default sorting order in SQL ORDER BY?", "Descending", "Ascending", "Random", "Alphabetical only", "B", "ORDER BY defaults to ascending (ASC) order."],
+				["Which of the following is TRUE about a NULL value in SQL?", "NULL = NULL is true", "NULL is equal to 0", "NULL represents an unknown value", "NULL = '' is true", "C", "NULL represents unknown/missing data; NULL comparisons use IS NULL, not =."],
+				["The redo log in DBMS is used to:", "Undo uncommitted transactions", "Redo committed transactions after a crash", "Create indexes", "Schedule queries", "B", "Redo log replays committed transactions after a system crash for durability."],
+				["Which of the following is an example of data redundancy problem?", "Data is encrypted", "Same data stored in multiple places leading to anomalies", "Data is indexed", "Data is normalized", "B", "Data redundancy: same data repeated, leading to update/insertion/deletion anomalies."],
+				["MapReduce is used in:", "Traditional RDBMS", "Distributed big data processing (Hadoop)", "Stored procedures", "Normalization", "B", "MapReduce is a programming model for processing large datasets across distributed clusters (Hadoop)."],
+				["What is ACID compliance?", "A type of NoSQL", "A set of properties ensuring reliable database transactions", "A backup strategy", "An indexing technique", "B", "ACID: Atomicity, Consistency, Isolation, Durability — ensures reliable transactions."],
+				["Which of the following is a self-join use case?", "Joining two different tables", "Finding employees and their managers in the same table", "Joining a table with a view", "Cross-database join", "B", "Self-join: joining a table with itself, e.g., to find employee-manager relationships."],
+				["The 'UNION ALL' operator:", "Removes duplicates", "Includes duplicate rows from both queries", "Intersects two sets", "Finds difference", "B", "UNION ALL combines results of two queries including all duplicates."],
+				["What does the 'REVOKE' statement do?", "Grants permissions", "Removes previously granted privileges", "Creates a user", "Drops a table", "B", "REVOKE removes privileges previously granted to a user."],
+				["Which of the following is an advantage of normalization?", "Faster reads always", "Fewer anomalies and reduced redundancy", "Larger table size", "More complex queries", "B", "Normalization reduces redundancy and prevents insertion, update, and deletion anomalies."],
+				["In SQL, 'IS NULL' is used to:", "Find zero values", "Check if a value is NULL", "Find empty strings", "Count rows", "B", "IS NULL checks if a column value is NULL (use IS NULL, not = NULL)."],
+				["Which key uniquely identifies each row in a table?", "Foreign key", "Candidate key", "Primary key", "Alternate key", "C", "Primary key uniquely identifies each row; it must be unique and NOT NULL."],
+				["What is a schema diagram?", "A bar chart", "A visual representation of database structure (tables and relationships)", "A query plan", "An index tree", "B", "Schema diagram visually shows tables, attributes, and relationships in a database."],
+				["Which SQL function returns the highest value?", "MIN()", "MAX()", "TOP()", "UPPER()", "B", "MAX() returns the highest value in a column."],
+				["The term 'cardinality' in ER modeling refers to:", "Number of columns", "Number of rows", "The count of distinct values or relationship multiplicities (1:1, 1:N, M:N)", "Primary key count", "C", "Cardinality in ER: describes relationship types (one-to-one, one-to-many, many-to-many)."],
+				["Which of the following is used to handle concurrent access?", "Triggers", "Locking mechanisms", "Views", "Normalization", "B", "Locking (shared/exclusive locks) controls concurrent access to prevent conflicts."],
+				["The 'INNER JOIN' returns:", "All rows from left table", "All rows from right table", "Only matching rows from both tables", "All rows from both tables", "C", "INNER JOIN returns only rows where the join condition matches in both tables."],
+				["What is a data dictionary?", "A glossary of business terms", "Metadata repository storing information about database objects", "A type of index", "A backup file", "B", "Data dictionary: centralized repository of metadata about database objects (tables, columns, constraints)."],
+				["Which SQL constraint ensures a column always has a value?", "UNIQUE", "DEFAULT", "CHECK", "NOT NULL", "D", "NOT NULL constraint ensures a column cannot have a NULL value."],
+				["Which of the following commands removes a table and its data permanently?", "TRUNCATE", "DELETE", "DROP", "REMOVE", "C", "DROP TABLE removes the table structure and all its data permanently."],
+				["What is an E-R model?", "A programming model", "A conceptual data model using entities and relationships to design databases", "A network model", "A physical model", "B", "E-R (Entity-Relationship) model: conceptual framework to represent real-world entities and their relationships."],
+				["Which of the following is the correct syntax for creating a table?", "CREATE TABLE name (col1 type, col2 type);", "MAKE TABLE name;", "NEW TABLE name (col1, col2);", "TABLE CREATE name;", "A", "Correct SQL syntax: CREATE TABLE tablename (column1 datatype, column2 datatype, ...);"],
+				["In DBMS, 'dirty read' means:", "Reading encrypted data", "Reading uncommitted data from another transaction", "Reading NULL values", "Reading indexed data", "B", "Dirty read: reading data that has been modified by a transaction that hasn't yet committed."],
+				["What is the purpose of a cursor in SQL?", "To point to specific row and iterate through result sets", "To create indexes", "To manage users", "To encrypt data", "A", "Cursor: database object to retrieve and process query results row by row."],
+			],
+
+			"CN": [
+				["Which layer of the OSI model is responsible for routing?", "Data Link", "Network", "Transport", "Session", "B", "Network layer (Layer 3) handles logical addressing and routing (e.g., IP, routers)."],
+				["What does TCP stand for?", "Transfer Control Protocol", "Transmission Control Protocol", "Transport Communication Protocol", "Terminal Control Protocol", "B", "TCP: Transmission Control Protocol — connection-oriented, reliable transport layer protocol."],
+				["Which protocol is used to assign IP addresses automatically?", "DNS", "HTTP", "DHCP", "FTP", "C", "DHCP (Dynamic Host Configuration Protocol) automatically assigns IP addresses to hosts."],
+				["The OSI model has how many layers?", "5", "6", "7", "8", "C", "OSI model has 7 layers: Physical, Data Link, Network, Transport, Session, Presentation, Application."],
+				["Which device operates at the Network layer?", "Hub", "Switch", "Router", "Repeater", "C", "Routers operate at Layer 3 (Network) and route packets between networks using IP addresses."],
+				["What is the purpose of DNS?", "Assign IP addresses", "Translate domain names to IP addresses", "Route packets", "Encrypt data", "B", "DNS (Domain Name System) translates human-readable domain names to IP addresses."],
+				["Which protocol is connection-less?", "TCP", "FTP", "UDP", "SMTP", "C", "UDP (User Datagram Protocol) is connectionless — no handshake, faster but unreliable."],
+				["The MAC address is a __ address.", "Logical", "Physical/Hardware", "Network", "Broadcast", "B", "MAC address is a hardware address burned into the NIC, used at the Data Link layer."],
+				["HTTP operates at which OSI layer?", "Network", "Transport", "Session", "Application", "D", "HTTP operates at the Application layer (Layer 7) of the OSI model."],
+				["What is the default subnet mask for a Class C network?", "255.0.0.0", "255.255.0.0", "255.255.255.0", "255.255.255.255", "C", "Class C default subnet mask: 255.255.255.0 (/24), supporting 254 hosts."],
+				["Which layer handles flow control and error control in OSI?", "Network", "Data Link", "Transport", "Physical", "C", "Transport layer (Layer 4) provides flow control, error control, and segmentation."],
+				["Which of the following is a private IP address?", "8.8.8.8", "172.31.5.10", "1.1.1.1", "100.0.0.1", "B", "172.16.0.0 – 172.31.255.255 is a private IP range per RFC 1918."],
+				["ARP is used to resolve:", "IP to domain name", "IP to MAC address", "MAC to IP address", "Port to IP", "B", "ARP (Address Resolution Protocol) resolves IP addresses to MAC addresses on a local network."],
+				["Which port does HTTPS use by default?", "80", "443", "21", "22", "B", "HTTPS uses TCP port 443 for encrypted web communication."],
+				["What is the purpose of ICMP?", "File transfer", "Error reporting and diagnostics (e.g., ping)", "Email delivery", "Web browsing", "B", "ICMP (Internet Control Message Protocol) is used for error messages and diagnostics (e.g., ping, traceroute)."],
+				["Which topology has the highest fault tolerance?", "Bus", "Star", "Ring", "Mesh", "D", "Mesh topology: every node connects to every other node, providing highest redundancy and fault tolerance."],
+				["The 'three-way handshake' in TCP consists of:", "SYN, SYN-ACK, ACK", "SYN, ACK, FIN", "ACK, SYN, FIN", "RST, SYN, ACK", "A", "TCP three-way handshake: SYN → SYN-ACK → ACK establishes a connection."],
+				["Which of the following is a connectionless protocol?", "TCP", "FTP", "SMTP", "UDP", "D", "UDP is connectionless — it sends datagrams without establishing a connection first."],
+				["NAT stands for:", "Network Address Translation", "Network Access Terminal", "Node Access Transfer", "None", "A", "NAT translates private IP addresses to a public IP address for internet access."],
+				["Which protocol is used to send email?", "POP3", "IMAP", "SMTP", "FTP", "C", "SMTP (Simple Mail Transfer Protocol) is used to send email messages."],
+				["The bandwidth of a channel is measured in:", "Meters", "Hertz", "Bits per second", "Watts", "B", "Bandwidth is measured in Hertz (Hz) — the range of frequencies a channel can support."],
+				["Which of the following is an example of a WAN?", "Ethernet LAN", "Wi-Fi in a building", "The Internet", "Bluetooth", "C", "The Internet is the largest example of a WAN (Wide Area Network)."],
+				["The loopback address in IPv4 is:", "192.168.0.1", "10.0.0.1", "127.0.0.1", "0.0.0.0", "C", "127.0.0.1 is the loopback/localhost address used for testing network stack on local machine."],
+				["Which layer is responsible for encryption in OSI?", "Transport", "Network", "Presentation", "Session", "C", "The Presentation layer handles data translation, encryption, and compression."],
+				["What does 'ping' use?", "TCP", "UDP", "ICMP", "ARP", "C", "Ping uses ICMP Echo Request and Echo Reply messages."],
+				["CRC is used for:", "Routing", "Error detection", "Encryption", "Addressing", "B", "CRC (Cyclic Redundancy Check) is used for error detection in data transmission."],
+				["Which device operates at Layer 2 (Data Link)?", "Router", "Hub", "Switch", "Repeater", "C", "Switches operate at Layer 2, using MAC addresses to forward frames to specific ports."],
+				["The IPv6 address length is:", "32 bits", "64 bits", "128 bits", "256 bits", "C", "IPv6 addresses are 128 bits long (compared to IPv4's 32 bits)."],
+				["Which protocol translates domain names to IP?", "DHCP", "DNS", "ARP", "NAT", "B", "DNS (Domain Name System) resolves domain names (e.g., google.com) to IP addresses."],
+				["FTP uses which ports?", "80, 443", "20, 21", "25, 110", "22, 23", "B", "FTP uses port 21 for control connections and port 20 for data transfer."],
+				["What is a subnet?", "A type of router", "A logical subdivision of an IP network", "A physical cable", "A network protocol", "B", "Subnetting divides a large network into smaller, more manageable sub-networks."],
+				["Which protocol provides reliable, ordered delivery?", "UDP", "ICMP", "TCP", "IP", "C", "TCP provides reliable, ordered, error-checked delivery of data."],
+				["CSMA/CD is used in:", "Wi-Fi networks", "Ethernet (wired) networks", "Bluetooth", "Token Ring", "B", "CSMA/CD (Carrier Sense Multiple Access/Collision Detection) is used in Ethernet."],
+				["Which of the following is NOT a network protocol?", "HTTP", "FTP", "JPEG", "SMTP", "C", "JPEG is an image format, not a network protocol."],
+				["The maximum segment size in TCP is called:", "MTU", "MSS", "MFS", "RTT", "B", "MSS (Maximum Segment Size) is the maximum amount of data TCP sends in one segment."],
+				["What is a VLAN?", "A physical network", "A logical grouping of devices on different physical networks", "A type of cable", "A routing protocol", "B", "VLAN (Virtual LAN) logically groups devices regardless of physical location."],
+				["Which layer of TCP/IP corresponds to Session and Presentation layers of OSI?", "Network Access", "Internet", "Transport", "Application", "D", "TCP/IP Application layer corresponds to OSI Session, Presentation, and Application layers."],
+				["What does TTL in IP header mean?", "Time To Live — limits how long a packet stays in the network", "Total Transfer Length", "Transmission Time Limit", "Token Transfer Level", "A", "TTL (Time To Live) decrements at each hop; packet discarded when TTL reaches 0, preventing infinite loops."],
+				["SSL/TLS operates at which layer?", "Physical", "Network", "Between Transport and Application", "Data Link", "C", "SSL/TLS operates between the Transport and Application layers to provide security."],
+				["Which protocol is used to retrieve email from a server while keeping mail on server?", "POP3", "SMTP", "IMAP", "FTP", "C", "IMAP (Internet Message Access Protocol) retrieves email while keeping it on the server."],
+				["What is jitter in networking?", "Average delay", "Variation in packet delay", "Packet loss", "Bandwidth", "B", "Jitter: variation in packet arrival times, critical for real-time applications like VoIP."],
+				["Which routing protocol is a distance-vector protocol?", "OSPF", "IS-IS", "BGP", "RIP", "D", "RIP (Routing Information Protocol) is a distance-vector protocol using hop count as metric."],
+				["The process of converting a domain name to IP is called:", "Encoding", "Decoding", "DNS resolution", "IP mapping", "C", "DNS resolution: DNS server translates domain names to corresponding IP addresses."],
+				["Which of the following is a connection-oriented protocol?", "UDP", "ICMP", "TCP", "IP", "C", "TCP is connection-oriented — it establishes a connection via handshake before data transfer."],
+				["What is throughput?", "Maximum possible data rate", "Actual data rate achieved", "Packet delay", "Error rate", "B", "Throughput: actual rate of successful data transfer, always ≤ bandwidth."],
+				["Which addressing is used at the Data Link layer?", "IP addressing", "MAC addressing", "Port addressing", "Logical addressing", "B", "Data Link layer uses MAC (Media Access Control) addresses for node-to-node communication."],
+				["The 'traceroute' command uses:", "TCP", "UDP/ICMP", "ARP", "HTTP", "B", "Traceroute uses UDP (Unix) or ICMP (Windows) to trace the path packets take to a destination."],
+				["What is a broadcast domain?", "A single device", "All devices that can receive a broadcast frame", "A subnet", "A router", "B", "Broadcast domain: group of devices that receive the same broadcast frame."],
+				["Which protocol is used for secure remote login?", "Telnet", "FTP", "SSH", "HTTP", "C", "SSH (Secure Shell) provides encrypted remote login and command execution."],
+				["What is the purpose of a gateway?", "Connect devices in same network", "Connect networks using different protocols", "Amplify signals", "Assign MAC addresses", "B", "Gateway connects networks that use different protocols, often acting as a protocol converter."],
+				["Which layer handles segmentation of data?", "Physical", "Network", "Transport", "Application", "C", "Transport layer segments data into smaller pieces and reassembles them at the destination."],
+				["OSPF is a __ routing protocol.", "Distance-vector", "Link-state", "Path-vector", "Static", "B", "OSPF (Open Shortest Path First) is a link-state routing protocol using Dijkstra's algorithm."],
+				["Which of the following is used to avoid network congestion?", "ARP", "ICMP", "TCP congestion control", "UDP", "C", "TCP congestion control (slow start, congestion avoidance, fast retransmit) manages network congestion."],
+				["What is the purpose of a repeater?", "Route packets", "Amplify and regenerate signals", "Translate addresses", "Switch frames", "B", "Repeater operates at Physical layer — amplifies and regenerates signals to extend transmission distance."],
+				["IP is a __ protocol.", "Reliable", "Connection-oriented", "Best-effort (unreliable)", "Guaranteed delivery", "C", "IP is a best-effort, connectionless protocol with no guarantee of delivery or ordering."],
+				["Which of the following is an application layer protocol?", "IP", "TCP", "ARP", "HTTP", "D", "HTTP is an Application layer protocol (Layer 7) for web communication."],
+				["What is the full form of SMTP?", "Simple Mail Transfer Protocol", "Simple Messaging Transfer Protocol", "Secure Mail Transfer Protocol", "Standard Mail Transfer Protocol", "A", "SMTP: Simple Mail Transfer Protocol — used for sending email."],
+				["Which device extends a network without filtering traffic?", "Router", "Switch", "Hub", "Gateway", "C", "Hubs operate at Physical layer and broadcast all traffic to all ports without filtering."],
+				["The maximum number of hosts in a /24 subnet is:", "254", "256", "255", "512", "A", "A /24 subnet has 256 addresses minus network and broadcast = 254 usable hosts."],
+				["What does QoS stand for?", "Quality of Service", "Queue of Sessions", "Quantity of Speed", "None", "A", "QoS (Quality of Service) refers to mechanisms for prioritizing network traffic."],
+				["Which of the following is NOT a function of the Transport layer?", "Segmentation", "Flow control", "Routing", "Error correction", "C", "Routing is a Network layer function. Transport layer: segmentation, flow control, error correction."],
+				["BGP is used for:", "Routing within an autonomous system", "Routing between autonomous systems (Internet routing)", "Wi-Fi management", "DNS resolution", "B", "BGP (Border Gateway Protocol) routes traffic between autonomous systems on the Internet."],
+				["What is a collision domain?", "All devices in a network", "Network segment where simultaneous transmissions can collide", "A subnet", "A broadcast network", "B", "Collision domain: segment where data packet collisions can occur (e.g., hub network)."],
+				["Which of the following is true about UDP?", "Guarantees delivery", "Establishes connection first", "Lower overhead than TCP", "Slower than TCP", "C", "UDP has lower overhead (no handshake, no ACK), making it faster but unreliable."],
+				["IEEE 802.11 refers to:", "Ethernet standards", "Wi-Fi (wireless LAN) standards", "Bluetooth standards", "Fiber optic standards", "B", "IEEE 802.11 defines Wi-Fi wireless LAN standards."],
+				["What is encapsulation in networking?", "Encrypting data", "Wrapping data with protocol headers as it passes through layers", "Compressing data", "Routing data", "B", "Encapsulation: each layer adds its own header (and sometimes trailer) to data from the layer above."],
+				["Which protocol assigns MAC addresses?", "DHCP", "ARP", "DNS", "RARP", "D", "RARP (Reverse ARP) allows a device to obtain its IP address given its MAC address."],
+				["What is the purpose of port numbers?", "Identify hosts", "Identify specific applications/services on a host", "Route packets", "Assign MAC addresses", "B", "Port numbers identify specific applications or services on a host (e.g., 80=HTTP, 443=HTTPS)."],
+				["Which type of cable is used for maximum bandwidth?", "Coaxial", "UTP", "STP", "Fiber optic", "D", "Fiber optic cables offer the highest bandwidth and longest transmission distances."],
+				["The Session layer is responsible for:", "Routing", "Establishing, managing, and terminating communication sessions", "Error detection", "Data compression", "B", "Session layer (Layer 5) manages sessions — establishing, maintaining, and terminating them."],
+				["What is a firewall?", "A type of cable", "Security device that monitors and controls network traffic based on rules", "A routing protocol", "A DNS server", "B", "Firewall: hardware/software that filters network traffic based on defined security rules."],
+				["Which of the following is used to prevent switching loops?", "ARP", "STP (Spanning Tree Protocol)", "OSPF", "RIP", "B", "STP (Spanning Tree Protocol) prevents loops in Ethernet networks by blocking redundant paths."],
+				["What is the purpose of HTTPS?", "Faster browsing", "Encrypted and secure HTTP communication", "File transfer", "Email", "B", "HTTPS = HTTP + TLS/SSL, providing encrypted communication between browser and server."],
+				["The 'netstat' command shows:", "DNS cache", "Active network connections and port status", "Wi-Fi password", "Routing table only", "B", "netstat displays active connections, listening ports, and network statistics."],
+				["Which of the following is a Layer 4 protocol?", "IP", "Ethernet", "TCP", "ARP", "C", "TCP (and UDP) operate at Layer 4 (Transport layer)."],
+				["What does CIDR stand for?", "Classless Inter-Domain Routing", "Class Internet Domain Routing", "Common IP Domain Routing", "None", "A", "CIDR: Classless Inter-Domain Routing — flexible IP addressing using prefix notation (e.g., 192.168.1.0/24)."],
+				["Which protocol is used for network management?", "FTP", "SNMP", "HTTP", "SMTP", "B", "SNMP (Simple Network Management Protocol) is used for monitoring and managing network devices."],
+				["What is full-duplex communication?", "One direction at a time", "Both directions simultaneously", "Alternating directions", "Broadcast only", "B", "Full-duplex: data can be sent and received simultaneously (e.g., phone calls, Ethernet switches)."],
+				["The 'nslookup' command is used to:", "Check network speed", "Query DNS to resolve domain names to IPs", "Scan ports", "Trace routes", "B", "nslookup queries DNS servers to find IP addresses for domain names."],
+				["Which of the following is an IPv4 class A address range?", "128.0.0.0 – 191.255.255.255", "192.0.0.0 – 223.255.255.255", "1.0.0.0 – 126.255.255.255", "224.0.0.0 – 239.255.255.255", "C", "Class A: 1.0.0.0 to 126.255.255.255 (large networks, 16 million hosts per network)."],
+				["What is the purpose of the preamble in an Ethernet frame?", "Error detection", "Synchronization of sender and receiver clocks", "Addressing", "Data payload", "B", "Ethernet preamble: 7 bytes used to synchronize clocks between sender and receiver."],
+				["Which wireless security protocol is most secure?", "WEP", "WPA", "WPA2", "WPA3", "D", "WPA3 (2018) is the latest and most secure Wi-Fi security protocol."],
+				["What is the default port for SSH?", "21", "22", "23", "80", "B", "SSH uses TCP port 22 by default."],
+				["Which of the following describes a peer-to-peer network?", "All devices connect to a server", "Each device can act as both client and server", "Only one device communicates", "Devices use a hub", "B", "P2P network: each device can act as both client and server, sharing resources directly."],
+				["HTTP is stateless because:", "It uses UDP", "Each request is independent; server retains no session info by default", "It's encrypted", "It uses port 80", "B", "HTTP is stateless: each request is independent, requiring cookies/sessions for state management."],
+				["What is a proxy server?", "A type of router", "An intermediary server between client and destination server", "A DNS server", "A firewall", "B", "Proxy server: acts as intermediary, forwarding client requests to servers, providing caching and security."],
+				["Multiplexing in networking means:", "Splitting a signal", "Combining multiple signals over a single channel", "Amplifying signals", "Routing signals", "B", "Multiplexing: transmitting multiple signals simultaneously over a shared medium."],
+				["What is the purpose of MAC address filtering?", "Route packets", "Allow only specific MAC addresses to access a network", "Assign IP addresses", "Encrypt traffic", "B", "MAC filtering: network security feature allowing only whitelisted MAC addresses to connect."],
+				["Which of the following is a link-state routing protocol?", "RIP", "BGP", "OSPF", "EIGRP", "C", "OSPF is a link-state protocol; each router knows the complete network topology."],
+				["What is latency in networking?", "Data rate", "Time delay for data to travel from source to destination", "Packet loss", "Bandwidth", "B", "Latency: time (usually in ms) for a packet to travel from source to destination."],
+				["Which of the following is NOT a function of a router?", "Routing packets", "NAT", "Connecting LANs to WANs", "Amplifying signals", "D", "Signal amplification is done by repeaters. Routers route, perform NAT, and connect networks."],
+				["The 'ipconfig' command (Windows) or 'ifconfig' (Linux) shows:", "DNS records", "Network interface configuration (IP, subnet, gateway)", "Routing tables", "Open ports", "B", "ipconfig/ifconfig displays IP address, subnet mask, and default gateway for network interfaces."],
+				["What is CIDR notation /16?", "8 bits for network", "16 bits for network, 16 for host", "24 bits for network", "32 bits for network", "B", "CIDR /16: first 16 bits are network portion, last 16 bits are host portion (65,534 hosts)."],
+				["Which protocol is used to synchronize time across network devices?", "DNS", "NTP", "DHCP", "SNMP", "B", "NTP (Network Time Protocol) synchronizes clocks of networked computers."],
+				["What does 'IP spoofing' mean?", "Stealing IP hardware", "Sending packets with a forged source IP address", "Duplicating IP addresses", "Encrypting IPs", "B", "IP spoofing: attacker sends packets with a falsified source IP to deceive or bypass security."],
+			],
+
+			"OOP": [
+				["Which concept of OOP allows one class to inherit properties of another?", "Encapsulation", "Polymorphism", "Inheritance", "Abstraction", "C", "Inheritance: allows a class (child) to acquire attributes and methods from another class (parent)."],
+				["What is encapsulation?", "Hiding data and binding it with methods that operate on it", "Inheriting methods", "Multiple inheritance", "Method overloading", "A", "Encapsulation: wrapping data (attributes) and methods in a class; restricts direct access using access modifiers."],
+				["Method overloading is an example of:", "Runtime polymorphism", "Compile-time polymorphism", "Inheritance", "Encapsulation", "B", "Method overloading (same name, different parameters) is resolved at compile time — static/compile-time polymorphism."],
+				["Method overriding is an example of:", "Compile-time polymorphism", "Static binding", "Runtime polymorphism", "Encapsulation", "C", "Method overriding (redefining parent method in child) is resolved at runtime — dynamic dispatch."],
+				["Which keyword is used to prevent a class from being inherited in Java?", "static", "abstract", "final", "private", "C", "'final' class in Java cannot be subclassed."],
+				["An abstract class:", "Cannot have any methods", "Can have abstract and non-abstract methods; cannot be instantiated", "Is the same as an interface", "Has only static methods", "B", "Abstract class: can have both abstract (no body) and concrete methods; cannot be instantiated directly."],
+				["An interface in Java:", "Can have instance variables", "Can have method implementations (since Java 8 default methods)", "Cannot be implemented by a class", "Has constructors", "B", "Since Java 8, interfaces can have default and static method implementations."],
+				["Which of the following is true about a constructor?", "It has a return type", "It is called explicitly", "It has the same name as the class and is called automatically at object creation", "It can be inherited", "C", "Constructor: same name as class, no return type, called automatically when object is created."],
+				["What is polymorphism?", "One class one method", "Same operation behaves differently based on the object", "Hiding implementation", "Code reuse through inheritance", "B", "Polymorphism: same interface or method name behaves differently based on the object type."],
+				["In Java, 'super' keyword is used to:", "Create a new object", "Call parent class methods or constructor", "Define abstract methods", "Hide methods", "B", "'super' refers to the parent class — used to call parent constructor or overridden method."],
+				["What is the 'this' keyword in Java?", "Refers to the current method", "Refers to the current class instance", "Refers to the parent class", "Refers to a static member", "B", "'this' refers to the current object instance within a method or constructor."],
+				["Which access modifier makes a member accessible only within the class?", "public", "protected", "default", "private", "D", "'private' restricts access to within the declaring class only."],
+				["What is a design pattern?", "A programming language", "A reusable solution to a commonly occurring design problem", "A type of algorithm", "A data structure", "B", "Design patterns are proven, reusable solutions to common software design problems."],
+				["Singleton pattern ensures:", "Multiple instances of a class", "Only one instance of a class exists", "Fast object creation", "Thread safety only", "B", "Singleton: ensures a class has only one instance and provides a global access point to it."],
+				["Which design pattern is used for creating objects without specifying their class?", "Singleton", "Observer", "Factory Method", "Decorator", "C", "Factory Method pattern creates objects through an interface without specifying the concrete class."],
+				["What is the relationship 'HAS-A'?", "Inheritance", "Composition/Aggregation", "Polymorphism", "Overloading", "B", "'HAS-A' represents composition/aggregation — one class contains a reference to another."],
+				["What is the relationship 'IS-A'?", "Composition", "Aggregation", "Inheritance", "Association", "C", "'IS-A' represents inheritance — a child class IS-A type of the parent class."],
+				["Which of the following is true about static methods?", "Can access instance variables", "Can only access static members", "Cannot be called without an object", "Are always inherited", "B", "Static methods belong to the class, not instances — they can only access static members."],
+				["What is an object?", "A class definition", "An instance of a class with actual values", "A method", "A keyword", "B", "Object: an instance of a class with actual memory allocated and specific attribute values."],
+				["Which principle states a class should have only one reason to change?", "Open/Closed Principle", "Single Responsibility Principle", "Liskov Substitution", "Interface Segregation", "B", "SRP (Single Responsibility Principle): a class should have only one responsibility."],
+				["What is the Open/Closed Principle?", "Classes should be open to modification", "Software entities should be open for extension but closed for modification", "All classes must be public", "Interfaces must be open", "B", "OCP: classes should be extendable without modifying existing code."],
+				["What does SOLID stand for?", "5 principles: Single responsibility, Open/Closed, Liskov substitution, Interface segregation, Dependency inversion", "A programming language", "Object-oriented features", "Design patterns", "A", "SOLID: 5 OOP design principles for maintainable, scalable software."],
+				["Which of the following supports multiple inheritance in Java?", "Class", "Abstract class", "Interface", "Enum", "C", "Java supports multiple inheritance through interfaces (a class can implement multiple interfaces)."],
+				["What is the Decorator pattern?", "Creates a single instance", "Adds functionality to objects dynamically without altering their class", "Defines a family of algorithms", "Creates complex objects step by step", "B", "Decorator: wraps an object to add new behaviors dynamically at runtime."],
+				["What is coupling in OOP?", "Degree of reuse", "Degree of dependency between classes", "Number of methods", "Inheritance depth", "B", "Coupling: the degree to which one class depends on another; low coupling is preferred."],
+				["What is cohesion in OOP?", "Dependency between classes", "Degree to which elements of a class belong together", "Number of classes", "Method count", "B", "Cohesion: how closely related the responsibilities of a class are; high cohesion is preferred."],
+				["What is the Observer pattern?", "Creates objects", "Defines one-to-many dependency where state change notifies all dependents", "Encapsulates algorithms", "Provides a simplified interface", "B", "Observer: when one object (subject) changes state, all its dependents (observers) are notified."],
+				["Which of the following is NOT a feature of OOP?", "Encapsulation", "Inheritance", "Compilation", "Polymorphism", "C", "OOP features: Encapsulation, Inheritance, Polymorphism, Abstraction. Compilation is not an OOP concept."],
+				["What is a virtual function in C++?", "A function with no body", "A function that can be overridden in derived class and supports runtime polymorphism", "A static function", "A recursive function", "B", "Virtual functions enable runtime polymorphism — the correct function is called based on the object type."],
+				["Which concept hides implementation details and shows only essential features?", "Encapsulation", "Abstraction", "Inheritance", "Polymorphism", "B", "Abstraction: hiding complex implementation, exposing only essential features through interfaces/abstract classes."],
+				["What is a copy constructor?", "Constructor with no parameters", "Constructor that creates a new object as a copy of an existing object", "Constructor with return type", "Static constructor", "B", "Copy constructor initializes a new object as a copy of an existing object of the same class."],
+				["Which of the following is an advantage of OOP?", "Slower execution", "Code reusability, modularity, and maintainability", "No abstraction", "Only static methods", "B", "OOP advantages: code reusability (inheritance), modularity, maintainability, and abstraction."],
+				["What is an anonymous class?", "A class with no methods", "A class defined and instantiated in a single expression without a name", "A final class", "An abstract class", "B", "Anonymous class: a local class defined and instantiated in one expression, with no explicit name."],
+				["What does 'new' keyword do in Java?", "Destroys an object", "Allocates memory for and creates a new object", "Declares a variable", "Imports a class", "B", "'new' allocates memory on the heap and calls the constructor to create an object."],
+				["In Java, all classes implicitly extend:", "Object class", "String class", "Runnable interface", "Comparable interface", "A", "Every Java class implicitly extends java.lang.Object if no explicit superclass is declared."],
+				["What is an inner class?", "A subclass", "A class defined within another class", "An abstract class", "A static class", "B", "Inner class: a class defined inside another class, with access to outer class members."],
+				["Which of the following is a creational design pattern?", "Observer", "Strategy", "Builder", "Adapter", "C", "Creational patterns: Singleton, Factory, Abstract Factory, Builder, Prototype."],
+				["What is the Strategy pattern?", "Creates objects", "Defines a family of algorithms, encapsulates each one, and makes them interchangeable", "Wraps interfaces", "Adds behavior to objects", "B", "Strategy pattern: defines a family of algorithms and lets clients choose the algorithm at runtime."],
+				["What is late binding (dynamic binding)?", "Binding at compile time", "Binding method calls to method implementations at runtime", "Binding variables", "Static binding", "B", "Late/dynamic binding: method to call is determined at runtime based on actual object type."],
+				["Which of the following prevents instantiation of a class?", "Making all methods static", "Making constructor private", "Using final class", "Using static class", "B", "Private constructor prevents direct instantiation from outside the class (used in Singleton)."],
+				["What is composition?", "Inheritance type", "A class containing objects of other classes (strong HAS-A relationship)", "Method overriding", "Interface implementation", "B", "Composition: a class HAS-A object of another class; strong lifecycle dependency (e.g., Heart in Human)."],
+				["Aggregation differs from composition in that:", "Objects share lifecycle", "Contained object can exist independently of the container", "Both are same", "Aggregation uses inheritance", "B", "Aggregation: HAS-A with no lifecycle dependency — contained object can exist independently."],
+				["Which principle says subclasses should be substitutable for base classes?", "OCP", "SRP", "Liskov Substitution Principle", "Interface Segregation", "C", "LSP: objects of a subclass should be usable wherever the base class is expected, without breaking correctness."],
+				["What is a pure virtual function in C++?", "A function returning void", "A virtual function with no implementation (= 0), making the class abstract", "A static function", "A constructor", "B", "Pure virtual function (virtual void func() = 0;) makes the class abstract — must be implemented by derived classes."],
+				["What is the Facade pattern?", "Creates single instance", "Provides a simplified interface to a complex subsystem", "Adds behavior dynamically", "Defines algorithms", "B", "Facade: provides a simplified, unified interface to a complex system of classes."],
+				["What is method hiding in Java?", "Overriding a static method", "Defining a static method in a subclass with the same signature as a parent's static method", "Private method override", "Constructor hiding", "B", "Method hiding: when a static method in a child class has the same signature as one in the parent."],
+				["Which access modifier allows access within the same package and subclasses?", "private", "public", "protected", "default", "C", "'protected' allows access within the same package and by subclasses (even in different packages)."],
+				["What is a lambda expression in Java 8?", "A new class type", "A concise way to represent an anonymous function (functional interface implementation)", "A design pattern", "A constructor type", "B", "Lambda expressions provide a concise syntax for implementing functional interfaces in Java 8+."],
+				["What is object cloning?", "Deleting an object", "Creating an exact copy of an existing object", "Inheriting from an object", "Overloading an object", "B", "Object cloning creates a copy of an existing object using clone() method (Cloneable interface)."],
+				["Which design pattern separates the construction of an object from its representation?", "Singleton", "Observer", "Builder", "Proxy", "C", "Builder pattern constructs complex objects step by step, separating construction from representation."],
+				["What is OOAD?", "Object-Oriented Algorithm Design", "Object-Oriented Analysis and Design — methodology for designing software using OOP concepts", "Operating-level Analysis", "None", "B", "OOAD: methodology for analyzing requirements and designing systems using object-oriented concepts."],
+				["Which of the following best describes polymorphism?", "One class, many objects", "One interface, many implementations", "Multiple inheritance", "Static methods only", "B", "Polymorphism: one interface or method name, many implementations based on object type."],
+				["What is a destructor?", "A constructor", "A method called when an object is destroyed to release resources", "An abstract method", "A static method", "B", "Destructor: called when object is destroyed (e.g., ~ClassName() in C++, finalize() in Java) to release resources."],
+				["Which keyword is used to call a method of the parent class in Java?", "this", "super", "parent", "base", "B", "'super.methodName()' calls a method from the parent class in Java."],
+				["What is the Template Method pattern?", "Creates objects", "Defines the skeleton of an algorithm in a method, deferring some steps to subclasses", "Adds behavior", "Observer pattern", "B", "Template Method: defines algorithm skeleton in base class; subclasses implement specific steps."],
+				["What is reflection in Java?", "A mirror utility", "Ability of a program to inspect and modify its own structure at runtime", "A design pattern", "A loop construct", "B", "Reflection allows runtime inspection/modification of classes, methods, and fields."],
+				["Which of the following is true about interfaces vs abstract classes?", "Both can be instantiated", "Abstract classes can have constructors; interfaces cannot", "Interfaces can have instance variables", "No difference", "B", "Abstract classes can have constructors and instance variables; interfaces cannot (except constants)."],
+				["What is exception handling in OOP?", "Compiler errors", "Mechanism to handle runtime errors gracefully without crashing", "Design pattern", "Inheritance", "B", "Exception handling (try-catch-finally) manages runtime errors, maintaining program flow."],
+				["What is the Command pattern?", "Creates objects", "Encapsulates a request as an object, allowing parameterization and queuing", "Adds behavior", "Observer variant", "B", "Command pattern encapsulates requests as objects, supporting undo/redo and queuing."],
+				["Which of the following is a structural design pattern?", "Singleton", "Factory", "Adapter", "Observer", "C", "Structural patterns: Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy."],
+				["What is the difference between == and equals() in Java?", "No difference", "== compares references; equals() compares content/value", "== compares values; equals() compares references", "Both compare content", "B", "== compares memory addresses (references); equals() compares actual content/value."],
+				["What is encapsulation's primary benefit?", "Faster code", "Data hiding — protects internal state from outside interference", "Multiple inheritance", "Abstract methods", "B", "Encapsulation protects object's internal state, allowing controlled access through getter/setter methods."],
+				["What is an enumeration (enum) in Java?", "A type of loop", "A special class representing a fixed set of constants", "A variable type", "An interface", "B", "Enum: a special type defining a fixed set of named constants (e.g., Days.MONDAY)."],
+				["What is the Proxy pattern?", "Creates objects", "Provides a surrogate/placeholder for another object to control access", "Adds behavior", "Defines algorithms", "B", "Proxy: provides a placeholder for another object to control access, add caching, or logging."],
+				["Which OOP concept is directly related to data hiding?", "Polymorphism", "Encapsulation", "Inheritance", "Abstraction", "B", "Encapsulation achieves data hiding by making attributes private and providing controlled access."],
+				["What is a static nested class in Java?", "A class with static methods only", "A static member class that doesn't have access to instance members of outer class", "An inner class", "An anonymous class", "B", "Static nested class: like a static member, no implicit reference to outer instance."],
+				["What is the Iterator pattern?", "Creates objects", "Provides a way to sequentially access elements without exposing underlying implementation", "Adds behavior", "Observer", "B", "Iterator pattern: access elements of a collection sequentially without exposing its internal structure."],
+				["What is overloading vs overriding?", "Same concept", "Overloading: same name, different params (compile-time); Overriding: redefining parent method (runtime)", "Overriding is compile-time", "No difference", "B", "Overloading: compile-time polymorphism (different signatures); Overriding: runtime polymorphism (same signature in subclass)."],
+				["Which of the following is an example of runtime polymorphism?", "Method overloading", "Operator overloading", "Method overriding with dynamic dispatch", "Function templates", "C", "Runtime polymorphism: method overriding with dynamic dispatch — the correct overridden method is called at runtime."],
+				["What is generics in Java?", "A type of loop", "Allows classes/methods to work with any data type while maintaining type safety", "A design pattern", "An access modifier", "B", "Generics: parameterized types enabling type-safe classes and methods that work with any object type."],
+				["In C++, which type of inheritance is NOT supported directly in Java?", "Single", "Multilevel", "Hierarchical", "Multiple class inheritance", "D", "Java doesn't support multiple class inheritance (only through interfaces) to avoid the diamond problem."],
+				["What is the purpose of the 'abstract' keyword?", "Create objects", "Declare incomplete classes/methods that must be completed by subclasses", "Make methods static", "Make variables constant", "B", "'abstract' declares methods/classes that are incomplete — subclasses must provide implementation."],
+				["Which of the following is NOT a valid OOP principle?", "Encapsulation", "Inheritance", "Compilation", "Polymorphism", "C", "The four OOP principles are Encapsulation, Inheritance, Polymorphism, and Abstraction. Compilation is not one."],
+				["What is a mixin in OOP?", "A type of constructor", "A class providing methods to other classes without being a parent class", "A destructor", "An enum", "B", "Mixin: a class providing reusable methods to multiple classes without inheritance hierarchy."],
+			],
+
+			"DS": [
+				["What is the time complexity of binary search?", "O(n)", "O(log n)", "O(n log n)", "O(1)", "B", "Binary search divides the search space in half each time → O(log n) time complexity."],
+				["Which data structure uses LIFO order?", "Queue", "Stack", "Linked List", "Tree", "B", "Stack: Last In, First Out (LIFO) — push and pop from the top."],
+				["Which data structure uses FIFO order?", "Stack", "Priority Queue", "Queue", "Heap", "C", "Queue: First In, First Out (FIFO) — enqueue at rear, dequeue from front."],
+				["What is the worst-case time complexity of quicksort?", "O(n log n)", "O(n²)", "O(n)", "O(log n)", "B", "Quicksort worst case: O(n²) when pivot is always the smallest or largest element."],
+				["A complete binary tree with n nodes has height:", "n", "log₂n", "n/2", "2n", "B", "Complete binary tree height: floor(log₂n)."],
+				["What is a hash collision?", "When two keys hash to the same index", "When a key is deleted", "When the table is full", "When search fails", "A", "Collision: two different keys produce the same hash value, mapping to the same array index."],
+				["Which traversal visits root first?", "Inorder", "Postorder", "Preorder", "Level-order", "C", "Preorder: Root → Left → Right."],
+				["What is the time complexity of accessing an element in an array?", "O(n)", "O(log n)", "O(1)", "O(n²)", "C", "Array access by index is O(1) — direct memory calculation."],
+				["Which of the following is a self-balancing BST?", "Binary Tree", "AVL Tree", "Complete Binary Tree", "Min-Heap", "B", "AVL tree is a self-balancing BST that maintains height difference ≤ 1 between subtrees."],
+				["What is the main advantage of a linked list over an array?", "Faster access", "Dynamic size and efficient insertion/deletion", "Less memory", "Better cache performance", "B", "Linked lists can grow/shrink dynamically and insert/delete in O(1) with a pointer."],
+				["In a min-heap, the root contains:", "Maximum element", "Minimum element", "Median element", "Random element", "B", "Min-heap property: parent ≤ children, so root is always the minimum element."],
+				["What is the time complexity of heap sort?", "O(n²)", "O(n log n)", "O(n)", "O(log n)", "B", "Heap sort: building heap O(n) + n extractions each O(log n) = O(n log n) total."],
+				["Which graph traversal uses a queue?", "DFS", "BFS", "Dijkstra's", "Prim's", "B", "BFS (Breadth-First Search) uses a queue to explore nodes level by level."],
+				["What is a spanning tree?", "A tree with all nodes", "A subgraph connecting all vertices with minimum edges (no cycles)", "A complete graph", "A directed graph", "B", "Spanning tree: subgraph that includes all vertices with exactly n-1 edges and no cycles."],
+				["Dijkstra's algorithm finds:", "Minimum spanning tree", "Shortest path from a single source (no negative weights)", "All shortest paths", "Maximum flow", "B", "Dijkstra's: single-source shortest path algorithm (doesn't work with negative weights)."],
+				["What is the worst-case time for searching in a BST?", "O(log n)", "O(1)", "O(n)", "O(n log n)", "C", "Worst case for BST search: O(n) for a skewed tree (essentially a linked list)."],
+				["Which sorting algorithm is stable and has O(n²) worst case?", "Quick Sort", "Heap Sort", "Merge Sort", "Insertion Sort", "D", "Insertion sort is stable and has O(n²) worst case, but O(n) best case for nearly sorted data."],
+				["What is the purpose of a hash function?", "Sort data", "Map keys to array indices", "Balance trees", "Traverse graphs", "B", "Hash function maps a key to an array index for fast O(1) average insertion and lookup."],
+				["Which traversal is used to get sorted output from a BST?", "Preorder", "Inorder", "Postorder", "Level-order", "B", "Inorder traversal (Left → Root → Right) of a BST gives elements in sorted ascending order."],
+				["What is the time complexity of merge sort?", "O(n²)", "O(n log n)", "O(n)", "O(log n)", "B", "Merge sort: O(n log n) in all cases (best, average, worst)."],
+				["A deque supports:", "LIFO only", "FIFO only", "Insertion and deletion at both ends", "Random access", "C", "Deque (Double-Ended Queue) supports insert and delete from both front and rear."],
+				["What is a trie used for?", "Sorting numbers", "Storing strings for fast prefix search", "Balancing trees", "Graph traversal", "B", "Trie: tree-like structure for storing strings, enabling O(m) prefix search where m is string length."],
+				["Which algorithm detects a cycle in a linked list?", "Binary search", "Floyd's Cycle Detection (slow/fast pointer)", "BFS", "Merge sort", "B", "Floyd's algorithm uses two pointers (slow and fast) to detect cycles in O(n) time."],
+				["Kruskal's algorithm builds:", "Shortest path", "Minimum Spanning Tree by adding edges in increasing weight order", "Maximum path", "Topological order", "B", "Kruskal's: greedy MST algorithm adding smallest edges that don't form a cycle."],
+				["What is the auxiliary space of merge sort?", "O(1)", "O(log n)", "O(n)", "O(n log n)", "C", "Merge sort requires O(n) extra space for merging."],
+				["Which data structure is used for implementing recursion?", "Queue", "Array", "Stack", "Heap", "C", "Recursion uses the call stack — function calls are pushed/popped in LIFO order."],
+				["What is a priority queue?", "FIFO queue", "Queue where elements are served based on priority, not arrival order", "LIFO queue", "Circular queue", "B", "Priority queue: highest (or lowest) priority element is dequeued first, regardless of insertion order."],
+				["What is amortized complexity?", "Worst case", "Average cost per operation over a sequence of operations", "Best case", "Space complexity", "B", "Amortized analysis gives the average cost per operation over a worst-case sequence."],
+				["Which of the following graph representation is best for dense graphs?", "Adjacency List", "Adjacency Matrix", "Edge List", "Hash Map", "B", "Adjacency Matrix is better for dense graphs (O(1) edge lookup); Adjacency List is better for sparse."],
+				["What is dynamic programming?", "Divide without overlap", "Solving problems by breaking them into overlapping subproblems and storing results (memoization/tabulation)", "Recursive only", "Greedy approach", "B", "DP: solves problems with overlapping subproblems by caching results to avoid redundant computation."],
+				["The height of an AVL tree with n nodes is:", "O(n)", "O(n²)", "O(log n)", "O(1)", "C", "AVL tree maintains O(log n) height through rotations, ensuring O(log n) search/insert/delete."],
+				["Which sorting algorithm is best for nearly sorted data?", "Quick Sort", "Merge Sort", "Insertion Sort", "Selection Sort", "C", "Insertion sort is nearly O(n) for nearly sorted data — each element moves only a few positions."],
+				["What is a circular linked list?", "List with no nodes", "List where the last node points back to the first node", "List with two heads", "A tree", "B", "Circular linked list: last node's next pointer points to the first node, forming a circle."],
+				["What is topological sorting?", "Sorting by value", "Linear ordering of vertices in a DAG such that for every edge u→v, u comes before v", "Alphabetical sorting", "Sorting graphs", "B", "Topological sort: linear ordering of DAG vertices respecting edge directions."],
+				["Which of the following has O(1) average case for search, insert, delete?", "Array", "Linked List", "Hash Table", "BST", "C", "Hash table: O(1) average case for search, insert, and delete using hash functions."],
+				["What is the difference between DFS and BFS?", "DFS uses queue, BFS uses stack", "DFS explores depth first using stack; BFS explores breadth first using queue", "No difference", "DFS is slower always", "B", "DFS: goes deep using stack (recursive or explicit); BFS: explores level by level using queue."],
+				["In which case does Dijkstra's algorithm fail?", "Dense graphs", "Graphs with negative weight edges", "Undirected graphs", "Large graphs", "B", "Dijkstra's fails with negative weight edges; use Bellman-Ford instead."],
+				["What is a B-Tree?", "A binary tree", "A self-balancing search tree with multiple keys per node, used in databases", "An AVL tree", "A trie", "B", "B-Tree: balanced multi-way tree where nodes can have multiple keys; used in databases and file systems."],
+				["What is the best sorting algorithm for large datasets?", "Bubble Sort", "Selection Sort", "Merge Sort", "Insertion Sort", "C", "Merge sort is preferred for large datasets due to guaranteed O(n log n) and stability."],
+				["Prim's algorithm is used for:", "Shortest path", "Minimum Spanning Tree (MST) — grows from a starting node", "Graph coloring", "Cycle detection", "B", "Prim's: greedy MST algorithm that grows the tree one vertex at a time from a starting node."],
+				["What is a doubly linked list?", "List with two heads", "List where each node has pointers to both next and previous nodes", "Circular list", "Binary list", "B", "Doubly linked list: each node has 'next' and 'prev' pointers, allowing bidirectional traversal."],
+				["Which data structure is used in BFS?", "Stack", "Queue", "Heap", "Tree", "B", "BFS uses a queue to track nodes to visit next, ensuring level-by-level exploration."],
+				["What is the Bellman-Ford algorithm used for?", "MST", "Shortest path with negative weight edges (no negative cycles)", "Topological sort", "DFS", "B", "Bellman-Ford: single-source shortest path algorithm that handles negative weight edges."],
+				["What is a graph?", "A tree with many levels", "A collection of vertices (nodes) and edges (connections)", "A sorted array", "A linear list", "B", "Graph: collection of vertices (V) and edges (E) representing relationships between objects."],
+				["What is the space complexity of BFS?", "O(1)", "O(V)", "O(V+E)", "O(log V)", "B", "BFS space complexity: O(V) for the queue in worst case (all vertices in same level)."],
+				["What is memoization?", "Memory management", "Storing results of expensive function calls to avoid recomputation", "Sorting technique", "Graph technique", "B", "Memoization: top-down DP technique caching function results for reuse."],
+				["What is a complete graph?", "Graph with no edges", "Graph where every pair of vertices is connected by an edge", "Tree", "DAG", "B", "Complete graph K_n: every vertex is connected to every other vertex; has n(n-1)/2 edges."],
+				["What is the time complexity of bubble sort?", "O(n log n)", "O(n)", "O(n²)", "O(log n)", "C", "Bubble sort: O(n²) in average and worst case; O(n) best case for sorted array."],
+				["Which of the following is NOT a comparison-based sorting algorithm?", "Merge Sort", "Counting Sort", "Heap Sort", "Quick Sort", "B", "Counting sort is non-comparison-based; it counts occurrences and works in O(n+k)."],
+				["What is a sparse graph?", "Graph with many edges", "Graph with few edges relative to the number of vertices", "Complete graph", "Weighted graph", "B", "Sparse graph: few edges (E << V²); adjacency list representation is more efficient."],
+				["What is the Floyd-Warshall algorithm?", "Single-source shortest path", "All-pairs shortest path algorithm", "MST algorithm", "Graph coloring", "B", "Floyd-Warshall: dynamic programming algorithm finding shortest paths between all pairs of vertices."],
+				["What is a segment tree used for?", "Sorting", "Range queries and point updates in O(log n)", "Graph traversal", "Hash functions", "B", "Segment tree: supports range queries (sum, min, max) and point updates in O(log n)."],
+				["Which of the following is true about red-black trees?", "No rotation needed", "Self-balancing BST with O(log n) operations using color properties", "Only for integers", "Height is exactly log n", "B", "Red-black tree: self-balancing BST using red/black node coloring; O(log n) for all operations."],
+				["What is a Fenwick tree (Binary Indexed Tree)?", "A BST", "A data structure for efficient prefix sum queries and updates in O(log n)", "A heap", "A trie", "B", "Fenwick/BIT: efficient structure for prefix sum queries and point updates in O(log n)."],
+				["What is the time complexity of building a heap from n elements?", "O(n log n)", "O(n²)", "O(n)", "O(log n)", "C", "Building a heap using heapify from bottom-up is O(n), not O(n log n)."],
+				["What is an Euler path?", "A path visiting all vertices", "A path traversing all edges exactly once", "A shortest path", "A Hamiltonian path", "B", "Euler path: visits every edge exactly once. Exists when exactly 0 or 2 vertices have odd degree."],
+				["What is the knapsack problem?", "Graph problem", "Optimization problem: maximize value within weight capacity", "Sorting problem", "String problem", "B", "0/1 Knapsack: select items with maximum value without exceeding weight capacity — classic DP problem."],
+				["Which data structure supports O(1) operations for both front and rear?", "Stack", "Single linked list", "Circular deque", "Array", "C", "Circular deque (double-ended queue) supports O(1) insert/delete at both ends."],
+				["What is a directed acyclic graph (DAG)?", "Graph with cycles", "A directed graph with no directed cycles", "An undirected graph", "A complete graph", "B", "DAG: directed graph with no cycles — used in topological sorting, dependency resolution."],
+				["Which algorithm is used for activity selection?", "DP", "Greedy algorithm", "Divide and conquer", "Backtracking", "B", "Activity selection: greedy algorithm selecting maximum non-overlapping activities."],
+				["What is the time complexity of DFS on a graph?", "O(V)", "O(E)", "O(V+E)", "O(V*E)", "C", "DFS time complexity: O(V+E) where V = vertices and E = edges."],
+				["Which of the following correctly describes a stack?", "FIFO structure", "LIFO structure — push and pop from the same end", "Random access", "Double-ended", "B", "Stack: LIFO (Last In, First Out) — all operations (push, pop, peek) at the top."],
+				["What is the Longest Common Subsequence (LCS) problem?", "Sorting strings", "Finding the longest subsequence present in both strings — classic DP problem", "Graph problem", "Hashing problem", "B", "LCS: finds the longest subsequence common to two strings; solved with DP in O(mn) time."],
+				["What is open addressing in hash tables?", "Separate chaining", "Collision resolution where next slot is searched in the same table", "Two-table approach", "Binary search", "B", "Open addressing: when collision occurs, probe for next available slot in the same table."],
+				["What is the worst-case time for insertion in an AVL tree?", "O(n)", "O(log n)", "O(n log n)", "O(1)", "B", "AVL tree insertion is O(log n) due to balanced height, including rotations."],
+				["What is separate chaining in hash tables?", "Linear probing", "Each bucket holds a linked list of all keys hashing to that index", "Open addressing", "Binary search", "B", "Separate chaining: each hash table slot stores a linked list of elements with the same hash."],
+				["Which of the following sorting algorithms is in-place?", "Merge Sort", "Counting Sort", "Quick Sort", "Radix Sort", "C", "Quick sort is in-place (O(log n) stack space); merge sort requires O(n) extra space."],
+				["What is a suffix tree?", "A prefix tree", "Compressed trie of all suffixes of a string for fast pattern matching", "A balanced BST", "A graph", "B", "Suffix tree stores all suffixes of a string, enabling O(m) pattern matching where m = pattern length."],
+				["What is the master theorem used for?", "Sorting", "Solving recurrence relations of divide-and-conquer algorithms", "Graph algorithms", "DP problems", "B", "Master theorem solves recurrences of the form T(n) = aT(n/b) + f(n) for divide-and-conquer."],
+				["What is a Hamilton path?", "Visits all edges once", "Visits all vertices exactly once", "Shortest path", "Random walk", "B", "Hamiltonian path: visits every vertex exactly once. NP-complete problem."],
+				["Which is faster for deletion: array or linked list?", "Array", "Linked list", "Same", "Depends only on size", "B", "Linked list deletion: O(1) with a pointer; array requires shifting elements O(n)."],
+				["What is the Rabin-Karp algorithm?", "MST", "String pattern matching using rolling hash", "Graph search", "DP approach", "B", "Rabin-Karp: string search algorithm using rolling hash for O(n+m) average pattern matching."],
+				["What is a disjoint set (Union-Find)?", "A sorted set", "Data structure tracking elements partitioned into non-overlapping subsets", "A heap", "A graph", "B", "Union-Find: tracks connected components; supports Union and Find in near O(1) with path compression."],
+				["Which of the following is used to find strongly connected components?", "Dijkstra's", "Kosaraju's or Tarjan's algorithm", "Prim's", "Floyd-Warshall", "B", "Kosaraju's and Tarjan's algorithms find strongly connected components (SCCs) in directed graphs."],
+				["What is the time complexity of radix sort?", "O(n log n)", "O(n²)", "O(nk) where k is number of digits", "O(n)", "C", "Radix sort: O(nk) where n = elements, k = max number of digits; non-comparison based."],
+				["What is a monotonic stack?", "A stack with sorted elements", "Stack where elements are maintained in strictly increasing or decreasing order", "Random stack", "Circular stack", "B", "Monotonic stack: elements maintain monotonic order; used in problems like next greater element."],
+				["What is the sliding window technique?", "Divide and conquer", "Maintain a window of elements and slide it to solve subarray/substring problems efficiently", "Binary search", "Sorting", "B", "Sliding window: O(n) technique for finding max/min/sum in a contiguous subarray of fixed or variable size."],
+				["What is the two-pointer technique?", "Using two arrays", "Using two pointers moving toward each other or at different speeds to solve array/linked list problems", "Binary search", "Hash table", "B", "Two pointers: efficient O(n) technique for sorted array pair problems, palindrome checks, etc."],
+				["What is the time complexity of counting sort?", "O(n log n)", "O(n²)", "O(n + k) where k is the range", "O(n)", "C", "Counting sort: O(n+k) where k is the range of input values; efficient for small integer ranges."],
+				["Which data structure is used in Dijkstra's algorithm for efficiency?", "Stack", "Queue", "Priority Queue (Min-Heap)", "Linked List", "C", "Min-heap priority queue gives Dijkstra's O((V+E) log V) time complexity."],
+				["What is an articulation point in a graph?", "The root", "A vertex whose removal disconnects the graph", "A bridge", "A leaf node", "B", "Articulation point: a vertex that, if removed, increases the number of connected components."],
+				["What is the Edit Distance problem?", "Graph problem", "Minimum operations (insert, delete, replace) to convert one string to another", "Sorting problem", "Tree problem", "B", "Edit distance (Levenshtein distance): DP problem finding minimum edits to transform one string to another."],
+				["What is the time complexity of selection sort?", "O(n log n)", "O(n)", "O(n²)", "O(log n)", "C", "Selection sort: always O(n²) — finds minimum element and places it in position, n-1 times."],
+				["Which of the following correctly describes a priority queue?", "FIFO only", "Elements are dequeued in order of priority, not arrival", "LIFO only", "Random order", "B", "Priority queue: element with highest (or lowest) priority is removed first, regardless of insertion order."],
+				["What is the Longest Increasing Subsequence (LIS)?", "Sorting problem", "Finding the longest subsequence where each element is greater than the previous — O(n log n) or O(n²) DP", "Graph problem", "Hashing problem", "B", "LIS: classic DP problem solved in O(n²) with standard DP or O(n log n) with patience sorting."],
+				["What is a treap?", "A trie", "A randomized BST combining Binary Search Tree and Heap properties", "A red-black tree", "A segment tree", "B", "Treap: BST where each node also satisfies heap property; randomized for expected O(log n) operations."],
+			],
+
+			"ALGO": [
+				["What is the time complexity of linear search in worst case?", "O(log n)", "O(1)", "O(n)", "O(n²)", "C", "Linear search checks each element sequentially — worst case O(n) when element is last or absent."],
+				["Which sorting algorithm has the best average case performance?", "Bubble Sort", "Selection Sort", "Quick Sort", "Insertion Sort", "C", "Quick sort has O(n log n) average case and is cache-friendly, making it fastest in practice."],
+				["What does Big-O notation represent?", "Exact running time", "Upper bound on running time (worst-case growth rate)", "Lower bound", "Average case", "B", "Big-O: upper bound on the algorithm's growth rate as input size n approaches infinity."],
+				["Which algorithm design technique divides a problem into non-overlapping subproblems?", "Dynamic Programming", "Greedy", "Divide and Conquer", "Backtracking", "C", "Divide and Conquer: splits into independent subproblems, solves recursively, combines results."],
+				["Greedy algorithms make:", "Global optimal choices", "Locally optimal choices at each step, hoping for global optimum", "Random choices", "Exhaustive choices", "B", "Greedy: makes the locally optimal choice at each step; works for some problems but not all."],
+				["What is the time complexity of binary search?", "O(n)", "O(n²)", "O(log n)", "O(1)", "C", "Binary search: halves search space each step → O(log n) time."],
+				["What is the recurrence for merge sort?", "T(n) = T(n-1) + O(1)", "T(n) = 2T(n/2) + O(n)", "T(n) = T(n/2) + O(1)", "T(n) = nT(n/2)", "B", "Merge sort recurrence: T(n) = 2T(n/2) + O(n) → T(n) = O(n log n) by master theorem."],
+				["What does Omega (Ω) notation represent?", "Upper bound", "Lower bound (best-case growth rate)", "Exact bound", "Average bound", "B", "Ω notation: lower bound on algorithm's time complexity."],
+				["Which of the following is a greedy algorithm?", "Merge Sort", "Dynamic Programming", "Dijkstra's Algorithm", "Binary Search", "C", "Dijkstra's is greedy — always picks the unvisited vertex with smallest known distance."],
+				["What is the master theorem for T(n) = 2T(n/2) + n?", "O(n)", "O(n log n)", "O(n²)", "O(log n)", "B", "By master theorem case 2: a=2, b=2, f(n)=n, n^(log₂2)=n → T(n)=O(n log n)."],
+				["What is backtracking?", "Greedy approach", "Systematically exploring all possibilities, abandoning paths that can't lead to a solution", "DP approach", "Divide and conquer", "B", "Backtracking: tries all possible paths, abandons (backtracks) when a constraint is violated."],
+				["N-Queens problem is solved using:", "DP", "Greedy", "Backtracking", "Divide and Conquer", "C", "N-Queens: place N queens on N×N board — classic backtracking problem."],
+				["What is the time complexity of matrix multiplication (naive)?", "O(n²)", "O(n³)", "O(n log n)", "O(n²log n)", "B", "Naive matrix multiplication: O(n³) for n×n matrices."],
+				["Huffman coding is used for:", "Sorting", "Lossless data compression using variable-length codes", "Graph traversal", "Pattern matching", "B", "Huffman coding: greedy algorithm for optimal prefix-free variable-length encoding (data compression)."],
+				["What is amortized analysis?", "Worst-case analysis", "Average cost per operation over a sequence — accounts for occasional expensive operations", "Best-case analysis", "Space analysis", "B", "Amortized analysis: gives the average cost per operation in a worst-case sequence."],
+				["The fractional knapsack problem is solved by:", "DP", "Backtracking", "Greedy (sort by value/weight ratio)", "Brute force", "C", "Fractional knapsack: greedy — take items in decreasing value/weight ratio order. Yields optimal solution."],
+				["The 0/1 knapsack problem is solved by:", "Greedy", "Divide and conquer", "Dynamic Programming", "Binary search", "C", "0/1 Knapsack: items can't be divided — requires DP for optimal solution."],
+				["What is Theta (Θ) notation?", "Upper bound only", "Lower bound only", "Exact asymptotic bound (both upper and lower)", "Average case", "C", "Θ notation: tight bound — algorithm grows at exactly this rate (both upper and lower bounds)."],
+				["Which algorithm finds the closest pair of points?", "Merge sort", "Divide and Conquer closest pair algorithm", "Quick sort", "Dijkstra's", "B", "Closest Pair of Points: solved using Divide and Conquer in O(n log n) time."],
+				["Strassen's algorithm improves:", "Sorting", "Matrix multiplication from O(n³) to ~O(n^2.81)", "Graph traversal", "String matching", "B", "Strassen's: matrix multiplication in ~O(n^2.807) using clever decomposition."],
+				["What is the time complexity of the Bellman-Ford algorithm?", "O(V log V)", "O(VE)", "O(V+E)", "O(E log V)", "B", "Bellman-Ford: O(VE) — relaxes all edges V-1 times."],
+				["Which paradigm does the Fibonacci sequence (with memoization) follow?", "Divide and Conquer", "Backtracking", "Dynamic Programming", "Greedy", "C", "Memoized Fibonacci is top-down DP — stores computed values to avoid redundant recursion."],
+				["What is the coin change problem (minimum coins)?", "Sorting", "Greedy always", "DP problem finding minimum coins for a given amount", "Graph problem", "C", "Coin change (minimum coins): requires DP for general case; greedy only works for specific coin sets."],
+				["What is the time complexity of Kruskal's MST algorithm?", "O(V²)", "O(E log E)", "O(V+E)", "O(E log V)", "B", "Kruskal's: O(E log E) for sorting edges + near-linear for Union-Find operations."],
+				["What is a reduction in complexity theory?", "Making code shorter", "Transforming one problem to another to show relative difficulty", "Sorting", "Memory reduction", "B", "Reduction: transforming problem A to problem B to prove if B is solvable, so is A."],
+				["Which is faster: binary search or linear search for sorted data?", "Linear search", "Equal", "Binary search", "Depends on data", "C", "Binary search O(log n) is much faster than linear search O(n) for sorted data."],
+				["What is the time complexity of Prim's MST with binary heap?", "O(V²)", "O(E log V)", "O(V+E)", "O(V log V)", "B", "Prim's with binary heap: O(E log V) — log V for each edge extraction from priority queue."],
+				["Which of the following is an NP-complete problem?", "Binary Search", "Merge Sort", "Travelling Salesman Problem (decision)", "Dijkstra's Algorithm", "C", "TSP decision problem is NP-complete — no known polynomial-time solution."],
+				["What is a P problem?", "Unsolvable problem", "Problem solvable in polynomial time", "NP-hard problem", "Graph problem", "B", "P: class of problems solvable in deterministic polynomial time O(n^k)."],
+				["What is an NP problem?", "Polynomial time solvable", "Problem whose solution can be verified in polynomial time", "Unsolvable", "Logarithmic time", "B", "NP: problems whose solutions (if given) can be verified in polynomial time."],
+				["Which of the following best describes divide and conquer?", "Try all possibilities", "Split problem, solve subproblems recursively, combine results", "Greedy choices", "Store subproblem results", "B", "D&C: divide into smaller subproblems, solve each recursively, merge results."],
+				["What is the asymptotic complexity of n log n compared to n²?", "n log n > n²", "n log n < n² (grows slower)", "Equal", "Depends on n", "B", "n log n grows slower than n² — for large n, n log n << n²."],
+				["What is topological sort's time complexity?", "O(V²)", "O(V+E)", "O(V log V)", "O(E log E)", "B", "Topological sort using DFS or BFS (Kahn's): O(V+E)."],
+				["What is the Hamiltonian path problem?", "Finding shortest path", "Finding a path that visits every vertex exactly once — NP-complete", "Finding Euler path", "MST problem", "B", "Hamiltonian path: visits each vertex exactly once — NP-complete, no known polynomial algorithm."],
+				["Randomized algorithms use:", "Deterministic steps only", "Random number generation to influence decisions", "Greedy choices", "Exhaustive search", "B", "Randomized algorithms use randomness (e.g., random pivot in quicksort) for efficiency or correctness."],
+				["What is Las Vegas algorithm?", "Always fast, may give wrong answer", "Always gives correct answer, but runtime is probabilistic", "Always polynomial", "Always exponential", "B", "Las Vegas: always produces correct result; runtime varies probabilistically (e.g., randomized quicksort)."],
+				["What is Monte Carlo algorithm?", "Always correct", "Runs in fixed time but may give incorrect answer with small probability", "Always exponential", "Always greedy", "B", "Monte Carlo: fixed runtime; result may be incorrect with small probability (e.g., Miller-Rabin primality test)."],
+				["What is the principle of optimality in DP?", "Greedy always works", "An optimal solution contains optimal solutions to its subproblems", "Divide and conquer", "Random choices", "B", "DP Principle of Optimality (Bellman): optimal solution to a problem contains optimal subsolutions."],
+				["What is the time complexity of the naive string matching algorithm?", "O(n)", "O(m)", "O(nm)", "O(n+m)", "C", "Naive string matching: O(nm) where n = text length, m = pattern length."],
+				["What is the KMP algorithm used for?", "Sorting", "Efficient string pattern matching in O(n+m)", "Graph traversal", "DP", "B", "KMP (Knuth-Morris-Pratt): linear O(n+m) string matching using a failure function."],
+				["What is the time complexity of Floyd-Warshall?", "O(V²)", "O(V³)", "O(V+E)", "O(VE)", "B", "Floyd-Warshall: O(V³) — three nested loops over all vertices."],
+				["Which of the following is NOT a greedy algorithm?", "Prim's MST", "Kruskal's MST", "0/1 Knapsack", "Huffman Coding", "C", "0/1 Knapsack requires DP — greedy doesn't give optimal result for the discrete version."],
+				["What is the difference between memoization and tabulation?", "Same technique", "Memoization: top-down recursive with caching; Tabulation: bottom-up iterative", "Memoization is always faster", "Tabulation uses recursion", "B", "Memoization: top-down DP (cache results); Tabulation: bottom-up DP (fill table iteratively)."],
+				["What is the travelling salesman problem?", "Find shortest path", "Find minimum cost Hamiltonian cycle visiting all cities exactly once", "Find MST", "Find shortest route", "B", "TSP: find minimum cost tour visiting all cities exactly once and returning to start — NP-hard."],
+				["What is the time complexity of the sieve of Eratosthenes?", "O(n)", "O(n log n)", "O(n log log n)", "O(n²)", "C", "Sieve of Eratosthenes: O(n log log n) — finds all primes up to n."],
+				["What is a decision tree in algorithm analysis?", "A data structure", "A binary tree model for comparison-based sorting algorithms to prove Ω(n log n) lower bound", "A design pattern", "A graph", "B", "Decision tree: theoretical model proving comparison-based sorting has Ω(n log n) lower bound."],
+				["Which complexity class contains NP-complete problems?", "P", "NP (and NP-hard)", "PSPACE", "EXP", "B", "NP-complete problems are in NP — they're the hardest problems in NP."],
+				["What is the recurrence for binary search?", "T(n) = T(n-1) + O(1)", "T(n) = T(n/2) + O(1)", "T(n) = 2T(n/2) + O(n)", "T(n) = n + O(1)", "B", "Binary search recurrence: T(n) = T(n/2) + O(1) → T(n) = O(log n)."],
+				["What is space complexity?", "Time to run algorithm", "Amount of memory space required by an algorithm as a function of input size", "Number of operations", "CPU cycles", "B", "Space complexity: amount of memory an algorithm needs, including input and auxiliary space."],
+				["What is the optimal substructure property?", "Greedy works", "Optimal solution to problem includes optimal solutions to subproblems", "No recursion needed", "Random approach", "B", "Optimal substructure: a problem has this property if optimal solution is built from optimal subsolutions."],
+				["Which of the following has O(1) time complexity?", "Linear search", "Binary search", "Array index access", "Sorting n elements", "C", "Accessing an array element by index is O(1) — direct memory calculation."],
+				["What is the time complexity of Strassen's matrix multiplication?", "O(n³)", "O(n^2.807)", "O(n²)", "O(n log n)", "B", "Strassen's: approximately O(n^2.807) using 7 multiplications instead of 8."],
+				["What is the purpose of a lookup table in algorithms?", "Store sorted data", "Precompute and store results for constant-time retrieval", "Traverse graphs", "Sort elements", "B", "Lookup table: stores precomputed values for O(1) retrieval, trading space for time."],
+				["What is the time complexity of heap operations (insert, delete-min)?", "O(1)", "O(n)", "O(log n)", "O(n log n)", "C", "Heap insert and delete-min: O(log n) due to heapify-up and heapify-down operations."],
+				["Which problem can be solved by the sliding window technique?", "Sorting", "Maximum sum subarray of size k", "Graph traversal", "String matching with DP", "B", "Sliding window: efficiently solves fixed/variable-size subarray problems in O(n)."],
+				["What is the time complexity of building a suffix array?", "O(n²)", "O(n log n)", "O(n log² n)", "O(n)", "B", "Suffix array can be built in O(n log n) using efficient algorithms like prefix doubling."],
+				["What is Quickselect?", "Sorting algorithm", "Finding the kth smallest element in average O(n) time", "Graph algorithm", "String algorithm", "B", "Quickselect: selection algorithm based on quicksort partitioning, O(n) average for kth smallest."],
+				["What does P = NP imply?", "No polynomial algorithms exist", "Every problem whose solution can be verified in polynomial time can also be solved in polynomial time", "NP problems are unsolvable", "P problems become NP-hard", "B", "If P=NP, all NP problems (including NP-complete) would be solvable in polynomial time — revolutionary implication."],
+				["What is the time complexity of the Euclidean algorithm for GCD?", "O(n)", "O(n²)", "O(log(min(a,b)))", "O(1)", "C", "Euclidean algorithm: O(log(min(a,b))) — reduces problem size by modulo operation each step."],
+				["What is a stable sorting algorithm?", "Fastest sorting algorithm", "Maintains the relative order of equal elements", "Uses O(1) space", "Has O(n log n) worst case", "B", "Stable sort: equal elements maintain their original relative order (e.g., Merge Sort, Insertion Sort)."],
+				["What is the algorithm design technique that generates all solutions?", "Greedy", "DP", "Divide and Conquer", "Brute Force", "D", "Brute force: generates and evaluates all possible solutions — correct but inefficient."],
+				["What is the Catalan number used for?", "Graph coloring", "Counting binary trees, bracket sequences, and other combinatorial structures", "Sorting", "Hashing", "B", "Catalan numbers count many combinatorial structures: BSTs, valid bracket sequences, triangulations, etc."],
+				["Which of the following describes a well-defined algorithm?", "Has no termination", "Has clear input, output, finite steps, effectiveness, and unambiguity", "Has random steps", "Has no input", "B", "Algorithm properties: input, output, finiteness, definiteness (unambiguous), effectiveness."],
+				["What is the time complexity of merge sort's merge step?", "O(1)", "O(log n)", "O(n)", "O(n log n)", "C", "The merge step combines two sorted halves in O(n) linear time."],
+				["What is the Activity Selection Problem?", "Shortest path", "Select maximum number of non-overlapping activities — greedy (select earliest finishing time first)", "String matching", "Graph coloring", "B", "Activity selection: greedy algorithm selecting activities by earliest finish time gives maximum set."],
+				["Which data structure gives O(1) amortized operations in a dynamic array?", "Linked list", "Static array", "Dynamic array (amortized via doubling)", "Balanced BST", "C", "Dynamic array: occasional O(n) copy when doubling, but amortized O(1) per insertion."],
+				["What is tail recursion?", "Recursion with no base case", "Recursion where the recursive call is the last operation — can be optimized to iteration", "Deep recursion", "Multiple recursion", "B", "Tail recursion: recursive call is the final action; compilers can optimize to avoid stack overflow."],
+				["What is the time complexity of counting inversions using merge sort?", "O(n²)", "O(n log n)", "O(n)", "O(log n)", "B", "Counting inversions using modified merge sort: O(n log n) — count during merge step."],
+				["What is the Josephus problem?", "Sorting problem", "Finding the survivor position in a circular elimination game — O(n) DP solution", "Graph problem", "String problem", "B", "Josephus problem: people in circle eliminating every kth person — solved with DP or math formula."],
+				["Which of the following sorting algorithms can be done in O(n) for specific input?", "Quick Sort", "Merge Sort", "Counting Sort", "Heap Sort", "C", "Counting sort: O(n+k) ≈ O(n) when k (range) is O(n) — works for integer arrays."],
+				["What is the maximum subarray problem (Kadane's algorithm)?", "Find longest array", "Find contiguous subarray with maximum sum in O(n)", "Sort subarray", "Graph problem", "B", "Kadane's algorithm: O(n) DP to find maximum sum contiguous subarray."],
+				["What is the two-sum problem?", "Sort array", "Find two numbers that add to target — O(n) using hash map", "Graph problem", "String problem", "B", "Two-sum: O(n) solution using hash map to find pairs summing to target value."],
+				["What is the time complexity of radix sort for n integers with d digits?", "O(n log n)", "O(n²)", "O(dn)", "O(n+d)", "C", "Radix sort: O(d*n) where d is number of digits — each pass is O(n) using counting sort."],
+				["What is a polynomial-time algorithm?", "Algorithm with time O(n log n) only", "Algorithm whose running time is bounded by a polynomial function of input size", "Exponential algorithm", "Linear algorithm only", "B", "Polynomial-time: O(n^k) for some constant k — considered efficient in complexity theory."],
+				["Which of the following correctly identifies Θ(1) complexity?", "Linear search", "Binary search", "Hash table average case lookup", "Heap sort", "C", "Hash table lookup: O(1) average case — directly computed index from hash function."],
+				["What is the purpose of the Z-algorithm?", "Sorting", "String matching — computes Z-array where Z[i] is the length of longest substring starting from i matching a prefix", "Graph traversal", "Heap operations", "B", "Z-algorithm: O(n+m) pattern matching using Z-array showing prefix match lengths."],
+				["What is approximation algorithm?", "Exact solution always", "Algorithm that finds near-optimal solutions for NP-hard problems with guaranteed ratio", "Greedy only", "DP always", "B", "Approximation algorithms find solutions within a proven factor of optimal for NP-hard problems."],
+				["Which of the following is true about NP-hard problems?", "Easy to solve", "At least as hard as hardest problems in NP; may not be in NP", "In P", "Solvable in O(n log n)", "B", "NP-hard: at least as hard as NP-complete; may or may not be in NP themselves."],
+			]
+		};
+
+		const CHAPTERS = ["OS", "DBMS", "CN", "OOP", "DS", "ALGO"];
+		const CHAPTER_NAMES = {
+			OS: "Ch1: Operating Systems",
+			DBMS: "Ch2: DBMS",
+			CN: "Ch3: Computer Networks",
+			OOP: "Ch4: OOP",
+			DS: "Ch5: Data Structures",
+			ALGO: "Ch6: Algorithms"
+		};
+
+		let currentChapter = "OS";
+		let state = {}; // qId -> answer
+		let questions = {}; // chapter -> shuffled array
+
+		function initQuestions() {
+			CHAPTERS.forEach(ch => {
+				questions[ch] = RAW[ch].map((q, i) => ({
+					id: ch + i,
+					chapter: ch,
+					text: q[0],
+					opts: [q[1], q[2], q[3], q[4]],
+					correct: q[5].charCodeAt(0) - 65,
+					explanation: q[6]
+				}));
+			});
+		}
+
+		function shuffleArray(arr) {
+			for (let i = arr.length - 1; i > 0; i--) {
+				const j = Math.floor(Math.random() * (i + 1));
+				[arr[i], arr[j]] = [arr[j], arr[i]];
+			}
+			return arr;
+		}
+
+		function renderTabs() {
+			const tabs = document.getElementById('tabs');
+			tabs.innerHTML = CHAPTERS.map(ch =>
+				`<button class="tab ${ch === currentChapter ? 'active' : ''}" onclick="switchChapter('${ch}')">${CHAPTER_NAMES[ch]}</button>`
+			).join('');
+		}
+
+		function switchChapter(ch) {
+			currentChapter = ch;
+			renderTabs();
+			renderQuestions(getFilter());
+		}
+
+		function getFilter() {
+			return document.getElementById('search').value.toLowerCase();
+		}
+
+		function filterQ() {
+			renderQuestions(getFilter());
+		}
+
+		function renderQuestions(filter = '') {
+			const box = document.getElementById('qbox');
+			const qs = questions[currentChapter];
+			const filtered = filter
+				? qs.filter(q => q.text.toLowerCase().includes(filter) || q.opts.some(o => o.toLowerCase().includes(filter)))
+				: qs;
+
+			box.innerHTML = filtered.map((q, idx) => {
+				const answered = state[q.id];
+				const cardClass = answered !== undefined
+					? (answered === q.correct ? 'correct-card' : 'wrong-card') : '';
+				return `<div class="q-card ${cardClass}" id="card-${q.id}">
+      <div class="q-num">Q${idx + 1} · ${CHAPTER_NAMES[q.chapter]}</div>
+      <div class="q-text">${q.text}</div>
+      <div class="options">
+        ${q.opts.map((o, oi) => {
+					let cls = '';
+					if (answered !== undefined) {
+						if (oi === q.correct) cls = 'correct-opt disabled';
+						else if (oi === answered) cls = 'wrong-opt disabled';
+						else cls = 'disabled';
+					}
+					return `<button class="opt ${cls}" onclick="answer('${q.id}', ${oi}, ${q.correct})">
+            <span class="opt-letter">${String.fromCharCode(65 + oi)}</span>${o}
+          </button>`;
+				}).join('')}
+      </div>
+      <div class="explanation ${answered !== undefined ? 'show' : ''}" id="exp-${q.id}">
+        💡 ${q.explanation}
+      </div>
+    </div>`;
+			}).join('') || '<div class="empty">No questions match your search.</div>';
+
+			updateProgress();
+		}
+
+		function answer(qId, chosen, correct) {
+			if (state[qId] !== undefined) return;
+			state[qId] = chosen;
+			updateStats();
+			renderQuestions(getFilter());
+		}
+
+		function updateStats() {
+			const total = Object.keys(state).length;
+			const correct = Object.values(state).reduce((a, v, i) => {
+				const ch = Object.keys(state)[i];
+				const q = findQ(ch);
+				return a + (q && state[ch] === q.correct ? 1 : 0);
+			}, 0);
+
+			// Recompute properly
+			let tot = 0, cor = 0;
+			CHAPTERS.forEach(ch => {
+				questions[ch].forEach(q => {
+					if (state[q.id] !== undefined) {
+						tot++;
+						if (state[q.id] === q.correct) cor++;
+					}
+				});
+			});
+
+			document.getElementById('s-total').textContent = tot;
+			document.getElementById('s-correct').textContent = cor;
+			document.getElementById('s-wrong').textContent = tot - cor;
+			document.getElementById('s-pct').textContent = tot > 0 ? Math.round(cor / tot * 100) + '%' : '0%';
+			updateProgress();
+		}
+
+		function findQ(id) {
+			for (const ch of CHAPTERS) {
+				const q = questions[ch].find(q => q.id === id);
+				if (q) return q;
+			}
+			return null;
+		}
+
+		function updateProgress() {
+			const total = CHAPTERS.reduce((a, ch) => a + questions[ch].length, 0);
+			const done = Object.keys(state).length;
+			document.getElementById('prog').style.width = (done / total * 100) + '%';
+		}
+
+		function shuffleQ() {
+			questions[currentChapter] = shuffleArray([...questions[currentChapter]]);
+			renderQuestions(getFilter());
+		}
+
+		function showAll() {
+			questions[currentChapter].forEach(q => {
+				if (state[q.id] === undefined) {
+					state[q.id] = q.correct; // Mark as correct for reveal
+				}
+			});
+			updateStats();
+			renderQuestions(getFilter());
+		}
+
+		function resetAll() {
+			if (!confirm('Reset all answers for all chapters?')) return;
+			state = {};
+			updateStats();
+			renderQuestions(getFilter());
+		}
+
+		initQuestions();
+		renderTabs();
+		renderQuestions();
+		updateStats();
+	</script>
+</body>
+
+</html>
